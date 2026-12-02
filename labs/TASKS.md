@@ -217,3 +217,8 @@ Every family project publishes to npm; the project's own surfaces did not always
 - **What moved.** `test.yml` installs `eyestruct@1.4.0` (was `1.1.0`).
 - **Why it is safe.** 1.4.0 is additive; `gate` stays browserless and read-only, and the row is still arm-gated on `labs/.eyes/manifest.yml`.
 - **Gates.** `npm test` and `npm run check` green.
+
+### 2026-12-02 - session: Agent time adopted
+
+- `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the mechanical conventions. Prose policy, not a battery check.
+- Gates: `npm test`, `npm run check`, and `lint:docs` green.
