@@ -211,3 +211,9 @@ Every family project publishes to npm; the project's own surfaces did not always
 - **Proof.** A new npm-parity test proves each shipped surface links the published `package.json` name, so a rename or a dropped surface reds instead of shipping a package nobody can find.
 - **Battery + lint:docs green.**
 - **No version bump.**
+
+### 2026-12-02 - session: the arm-gated eyestruct row moves to 1.4.0
+
+- **What moved.** `test.yml` installs `eyestruct@1.4.0` (was `1.1.0`).
+- **Why it is safe.** 1.4.0 is additive; `gate` stays browserless and read-only, and the row is still arm-gated on `labs/.eyes/manifest.yml`.
+- **Gates.** `npm test` and `npm run check` green.

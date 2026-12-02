@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed (2026-12-02)
+
+- **The arm-gated eyestruct row moves to 1.4.0.** `test.yml` installs `eyestruct@1.4.0` (was `1.1.0`). 1.4.0 is additive, so the browserless `gate` reads the committed ledger unchanged, and the row stays arm-gated on `labs/.eyes/manifest.yml`.
+
 ### Fixed: the npm parity gate had no teeth (it passed with the link deleted)
 
 The gate claimed to prove every surface advertises the package on npm, but it
