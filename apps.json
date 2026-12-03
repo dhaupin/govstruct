@@ -820,12 +820,6 @@
         "pins": [],
         "clause": {}
       },
-      "synmergia": {
-        "id": "synmergia",
-        "env": [],
-        "pins": [],
-        "clause": {}
-      },
       "this": {
         "id": "this",
         "env": [],
