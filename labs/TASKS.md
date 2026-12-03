@@ -222,3 +222,9 @@ Every family project publishes to npm; the project's own surfaces did not always
 
 - `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the mechanical conventions. Prose policy, not a battery check.
 - Gates: `npm test`, `npm run check`, and `lint:docs` green.
+
+## 2026-12-02 - the shell settles: launcher right, scheme in the drawer, roster in projects order
+
+- The launcher is explicitly ordered to the right of the menu trigger on web and docs; the paint-scheme chooser moved into the menu drawer (web) and sidebar (docs) under "Appearance".
+- The roster order now mirrors creadev.org/projects; every surface sorts by the member `order` field.
+- Regression: `test/shell-layout.test.mjs` pins the launcher-after-trigger and scheme-in-drawer arrangement.

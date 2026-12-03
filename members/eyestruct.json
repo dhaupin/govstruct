@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "Deterministic look and diff over the rendered surface, with committed visual memory in labs/.eyes/.",
   "icon": "eyestruct",
-  "order": 4,
+  "order": 5,
   "status": "Live",
   "section": "open-source",
   "needs": [
