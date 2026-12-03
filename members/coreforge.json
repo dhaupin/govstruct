@@ -25,11 +25,5 @@
     }
   ],
   "grants": [],
-  "pending": {
-    "resources": [
-      "npm"
-    ],
-    "note": "the rename landed: the repo (dhaupin/coreforge) and the domain (coreforge.creadev.org) are live. The npm name coreforge is declared but not yet published - the tool releases as 1.0.0 in the rename cut."
-  },
-  "note": "the rename is closed; the npm name coreforge is published. 1.0.2 adds the suite launcher: one apps list in site.config.js, rendered immediately left of the burger on both surfaces, empty by default in a stamped site."
+  "note": "the rename is closed; the npm name coreforge is published. 1.1.0 is the family-prep cut: the 20-app family suite, the consistent footer, the docs-only shell, and the stamp receipt."
 }
