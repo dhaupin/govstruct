@@ -16,3 +16,10 @@ test('the paint-scheme chooser rides the menu drawer, not the header', () => {
   const scheme = docs.indexOf('id="schemeSwitch"')
   assert.ok(scheme > sidebar && scheme < docs.indexOf('</aside>'))
 })
+
+const html = fs.readFileSync('web/index.html', 'utf8')
+
+test('the wordmark is one flex item and the robots meta opts into large previews', () => {
+  assert.match(nav, /<span className="brand-word">/)
+  assert.match(html, /max-image-preview:large/)
+})
