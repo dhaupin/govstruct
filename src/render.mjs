@@ -68,21 +68,24 @@ export function publicMembers(manifest) {
  */
 export const PANE_CSS = `/* The apps menu pane (PRD 5). Self-contained + token-colored. */
 .apps-menu { position: relative; }
+.apps-menu > summary { list-style: none; }
+.apps-menu > summary::-webkit-details-marker { display: none; }
 .apps-menu__toggle {
   display: inline-flex; align-items: center; justify-content: center;
   background: none; border: 1px solid var(--line); border-radius: 8px;
-  color: var(--ink); cursor: pointer; padding: 8px 11px;
+  color: var(--ink); cursor: pointer; padding: 7px;
 }
 .apps-menu__toggle:hover,
 .apps-menu__toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
-.apps-menu__grid { font-size: 18px; line-height: 1; letter-spacing: 1px; }
+.apps-menu__grid { width: 18px; height: 18px; display: block; }
 .apps-menu__pane {
-  position: absolute; z-index: 30; top: calc(100% + 8px); left: 0;
+  position: absolute; z-index: 30; top: calc(100% + 8px); right: 0;
   width: min(340px, 86vw); max-height: min(70vh, 520px); overflow-y: auto;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 18px 44px rgba(0, 0, 0, .4); padding: 8px;
 }
 .apps-menu__pane[hidden] { display: none; }
+details.apps-menu:not([open]) .apps-menu__pane { display: none; }
 .apps-menu__list { list-style: none; margin: 0; padding: 0; }
 .apps-menu__item + .apps-menu__item { border-top: 1px solid var(--line); }
 .apps-menu__link {
@@ -95,16 +98,25 @@ export const PANE_CSS = `/* The apps menu pane (PRD 5). Self-contained + token-c
 .apps-menu__blurb { display: block; color: var(--ink-soft); font-size: 12.5px; line-height: 1.45; margin-top: 2px; }
 .apps-menu__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }`
 
+// The launcher icon: nine dots (the Google app-switcher shape). A glyph
+// reads as "more options"; a grid reads as "the suite's apps".
+const GRID_DOTS = '<circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/>'
+
+/** The menu rows, shared by the React and static surfaces. */
+function menuItems(manifest, attr) {
+  return publicMembers(manifest)
+    .map((m) => `      <li ${attr}="apps-menu__item">\n        <a ${attr}="apps-menu__link" href="${esc(m.url)}">\n          <span ${attr}="apps-menu__name">${esc(m.name)}</span>\n          <span ${attr}="apps-menu__blurb">${esc(m.blurb)}</span>\n        </a>\n      </li>`)
+    .join('\n')
+}
+
 /** 1. React surface: server-rendered, every anchor in the initial HTML. */
 export function renderReact(manifest) {
   const checksum = manifestChecksum(manifest)
-  const items = publicMembers(manifest)
-    .map((m) => `      <li className="apps-menu__item">\n        <a className="apps-menu__link" href="${esc(m.url)}">\n          <span className="apps-menu__name">${esc(m.name)}</span>\n          <span className="apps-menu__blurb">${esc(m.blurb)}</span>\n        </a>\n      </li>`)
-    .join('\n')
+  const items = menuItems(manifest, 'className')
   return `// ${header('react', checksum)}
-// The apps menu pane: a second burger, always, desktop included. It reuses
-// the existing mobile-menu state machine (aria-expanded, Escape closes,
-// focus returns) rather than inventing a second one.
+// The suite launcher: it rides beside the header's menu trigger and reuses
+// the existing menu state machine (aria-expanded, Escape closes, focus
+// returns) rather than inventing a second one.
 import { useEffect, useRef, useState } from 'react'
 
 const MEMBERS = ${JSON.stringify(publicMembers(manifest).map((m) => ({ name: m.name, url: m.url, blurb: m.blurb, id: m.id })), null, 2)}
@@ -129,7 +141,7 @@ export default function AppsMenu() {
         aria-label="Apps menu"
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="apps-menu__grid" aria-hidden="true">\u22ef</span>
+        <svg className="apps-menu__grid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GRID_DOTS}</svg>
       </button>
       <nav id="apps-menu-pane" className="apps-menu__pane" hidden={!open} aria-label="Suite apps" data-i18n="apps.menu.label" data-i18n-default="en">
         <ul className="apps-menu__list">
@@ -146,24 +158,40 @@ const STYLE = \`${PANE_CSS}\`
 `
 }
 
-/** 2. Partial surface: pure HTML+CSS, zero JS, Jekyll include. */
-export function renderPartial(manifest) {
+/**
+ * 2. Static surfaces (partial, docs): pure HTML+CSS, zero JS. A native
+ * <details> is the toggle, so the same fragment drops into a Jekyll include
+ * beside a host's own menu trigger. `docs` is the same bytes under its own
+ * surface name, so the docs include is doctor-checked like every other
+ * emitted artifact.
+ */
+function staticMenu(manifest, surface) {
   const checksum = manifestChecksum(manifest)
-  const items = publicMembers(manifest)
-    .map((m) => `      <li class="apps-menu__item">\n        <a class="apps-menu__link" href="${esc(m.url)}">\n          <span class="apps-menu__name">${esc(m.name)}</span>\n          <span class="apps-menu__blurb">${esc(m.blurb)}</span>\n        </a>\n      </li>`)
-    .join('\n')
-  // S5 (G8): the pane carries a named landmark, real anchors, a visible
-  // focus ring, and keyed chrome strings with an explicit locale fallback.
-  return `<!-- ${header('partial', checksum)} -->
-<nav class="apps-menu" aria-label="Suite apps" data-i18n="apps.menu.label" data-i18n-default="en">
-  <ul class="apps-menu__list">
-${items}
-  </ul>
-</nav>
+  return `<!-- ${header(surface, checksum)} -->
+<details class="apps-menu">
+  <summary class="apps-menu__toggle" aria-label="Apps menu" data-i18n="apps.menu.label" data-i18n-default="en">
+    <svg class="apps-menu__grid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GRID_DOTS}</svg>
+  </summary>
+  <nav class="apps-menu__pane" aria-label="Suite apps" data-i18n="apps.menu.label" data-i18n-default="en">
+    <ul class="apps-menu__list">
+${menuItems(manifest, 'class')}
+    </ul>
+  </nav>
+</details>
 <style>
 ${PANE_CSS}
 </style>
 `
+}
+
+/** 2a. Partial surface: the static launcher, for a page's own public asset. */
+export function renderPartial(manifest) {
+  return staticMenu(manifest, 'partial')
+}
+
+/** 2b. Docs surface: the same launcher as a Jekyll include in a docs header. */
+export function renderDocs(manifest) {
+  return staticMenu(manifest, 'docs')
 }
 
 /** 3. README surface: a generated markdown table snippet. */
@@ -246,6 +274,7 @@ export const SURFACES = {
   apps: renderApps,
   react: renderReact,
   partial: renderPartial,
+  docs: renderDocs,
   readme: renderReadme,
   registry: renderRegistry,
 }

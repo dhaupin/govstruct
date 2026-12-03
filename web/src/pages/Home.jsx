@@ -1,6 +1,6 @@
 /**
  * pages/Home.jsx - govstruct's landing. The product is its own first adopter:
- * the apps menu below is the pane govstruct emits from its own manifest
+ * the apps menu in the header is the pane govstruct emits from its own manifest
  * (`govstruct render react --write` -> web/src/components/AppsMenu.jsx), so the
  * page that describes the controller layer is built by it.
  *
@@ -12,7 +12,6 @@
  */
 import usePageMeta from '../hooks/usePageMeta.js'
 import site, { routeMeta } from '../site.js'
-import AppsMenu from '../components/AppsMenu.jsx'
 
 export default function Home() {
   const meta = routeMeta('/')
@@ -37,19 +36,6 @@ export default function Home() {
         <pre className="code"><span className="cm"># the doctor is offline by default; refusal is instant and nameable</span>{'\n'}npx <span className="k">govstruct</span> <span className="k">doctor</span>{'\n'}<span className="cm"># {'>'} exit 0 honored, 1 any refusal, 2 usage - never a warning into green</span></pre>
       </div>
 
-      {/* The product's own payload: the apps menu, emitted from the manifest
-          (`govstruct render react --write`). Server-rendered, NOT an island:
-          the doctrine (PRD 5) is that the pane exists in the SERVED HTML as
-          a plain anchor - no hydrate-only menu, no runtime fetch. */}
-      <div className="wrap" style={{ marginTop: 56 }}>
-        <h2 className="section-title">The suite, rendered from the manifest</h2>
-        <p className="lede" style={{ marginTop: 8 }}>
-          This pane is not hand-typed: it is govstruct&apos;s own
-          <code> render react</code> surface over its own member roster, served
-          on the page that documents it. The product is its first adopter.
-        </p>
-        <AppsMenu />
-      </div>
     </section>
   )
 }

@@ -19,7 +19,7 @@ The manifest is data; the doctor is the teeth.
 govstruct lint
 
 # emit every governed surface from the roster
-govstruct render apps | react | partial | readme | registry
+govstruct render apps | react | partial | docs | readme | registry
 
 # prove each adopter against the same truth
 govstruct doctor [--suite] [--fleet] [--network]
@@ -41,7 +41,7 @@ Transport and dispatch are not govstruct's concern: a composer like [railyard](h
 
 ## Where it sits
 
-Surfaces are build-time artifacts, never runtime fetches - a bot reads a plain anchor in the served HTML. The landing site is govstruct's own first adopter: the apps menu is rendered from the manifest by `govstruct render react`.
+Surfaces are build-time artifacts, never runtime fetches - a bot reads a plain anchor in the served HTML. The landing site is govstruct's own first adopter: the apps menu is rendered from the manifest by `govstruct render react` and rides in the header beside the menu trigger; the docs header includes the same launcher from `govstruct render docs`.
 
 <div class="crosslinks">
 <p><strong>Next:</strong>

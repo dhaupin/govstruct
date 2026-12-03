@@ -15,6 +15,7 @@ import {
 } from '../src/render.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
+const ROOT = join(HERE, '..')
 const CLEAN = join(HERE, 'fixtures', 'clean')
 
 function manifest() {
@@ -63,8 +64,41 @@ test('publicMembers excludes members with a null url', () => {
   assert.equal(publicMembers(m).length, 1)
 })
 
-test('SURFACES names exactly the five targets', () => {
-  assert.deepEqual(Object.keys(SURFACES).sort(), ['apps', 'partial', 'react', 'readme', 'registry'])
+test('SURFACES names exactly the six targets', () => {
+  assert.deepEqual(Object.keys(SURFACES).sort(), ['apps', 'docs', 'partial', 'react', 'readme', 'registry'])
+})
+
+test('the launcher is the nine-dot grid, not a glyph', () => {
+  for (const out of [renderReact(manifest()), renderPartial(manifest())]) {
+    assert.equal((out.match(/<circle /g) || []).length, 9)
+    assert.match(out, /apps-menu__grid/)
+    assert.doesNotMatch(out, /\u22ef/)
+  }
+})
+
+test('the static surface is a details launcher a header can include', () => {
+  const out = renderPartial(manifest())
+  assert.match(out, /<details class="apps-menu">/)
+  assert.match(out, /<summary class="apps-menu__toggle"/)
+  assert.match(out, /<nav class="apps-menu__pane" aria-label="Suite apps"/)
+})
+
+test('every public member is in both menus', () => {
+  const m = manifest()
+  const pub = publicMembers(m)
+  for (const out of [renderReact(m), renderPartial(m)]) {
+    assert.equal((out.match(/apps-menu__link[^>]*href="/g) || []).length, pub.length)
+    for (const member of pub) assert.ok(out.includes(`href="${member.url}"`), member.id)
+  }
+})
+
+test('the reference roster renders every member into both menus', () => {
+  const m = loadManifest(ROOT).manifest
+  const pub = publicMembers(m)
+  assert.equal(pub.length, m.members.length, 'every member has a url')
+  for (const out of [renderReact(m), renderPartial(m)]) {
+    assert.equal((out.match(/apps-menu__link[^>]*href="/g) || []).length, pub.length)
+  }
 })
 
 // The pane ships its own stylesheet (PRD 5): the emitted bytes are

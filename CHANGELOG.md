@@ -16,6 +16,10 @@ The pack reads structure, not lines. A dependency-free YAML subset parses jobs, 
 
 govstruct's own tree is now honest by the pack's reading: `test.yml` runs `npm run lint:packs` against the exact `packstruct` devDependency, and the crashtest lane runs the exact `crashtest` devDependency (1.4.0, was 1.3.0, which had drifted from the pin the repo installs). Both ways in the battery: nineteen cases in `test/lane-shapes.test.mjs`, and the pack-count pin moves to fourteen.
 
+### Added (2026-12-02)
+
+- **The suite launcher is a header control, on web and docs.** The apps menu moved out of the landing page body and into the header, immediately beside the menu trigger, on both shells. The icon is the nine-dot grid (the app-switcher shape), not a glyph. `render partial` now emits a JS-free `<details>` launcher, and a new `docs` surface (`render docs`) writes the same fragment to `docs/_includes/apps-menu.html`, so the docs header is doctor-checked like every other emitted artifact. Both menus carry every member of the roster (26), and a test pins that parity.
+
 ### Changed (2026-12-02)
 
 - **The shipped tool is agnostic by default (`family.github`, no pin default).** Two family-shaped defaults leaked into `src/`: `names --network` always probed `github.com/dhaupin/<id>`, and the fleet meter measured an unnamed companion pin against `packstruct`. The org is now a family fact (`family.github`, validated as a GitHub org name; unset means the GitHub leg is a named skip - the reference config carries `github: dhaupin`), and an unnamed companion pin is left unmeasured (`known: false`) rather than guessed. `govstruct init` writes `family.github: null`, so a stranger never probes a fake org. The manifest checksum projects only `family.name` / `family.title`, so a config-only fact does not invalidate every emitted surface.
