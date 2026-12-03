@@ -24,13 +24,17 @@ async function lanePack() {
   return packs.find((p) => p.name === 'lane-shapes')
 }
 
-function tree({ gates, workflow, scripts }) {
+function tree({ gates, workflow, scripts, files }) {
   const dir = mkdtempSync(join(tmpdir(), 'govstruct-lane-'))
   writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify(gates ? { schemaVersion: 1, gates } : { schemaVersion: 1 }))
   if (scripts) writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'x', scripts }))
   if (workflow !== undefined) {
     mkdirSync(join(dir, '.github', 'workflows'), { recursive: true })
     writeFileSync(join(dir, '.github', 'workflows', 'test.yml'), workflow)
+  }
+  for (const [rel, body] of Object.entries(files ?? {})) {
+    mkdirSync(dirname(join(dir, rel)), { recursive: true })
+    writeFileSync(join(dir, rel), body)
   }
   return dir
 }
@@ -129,7 +133,8 @@ test('a step name or comment never counts as a lane', async () => {
 })
 
 test('a block scalar run counts as a lane', async () => {
-  const wf = `jobs:
+  const wf = `on: [push]
+jobs:
   test:
     steps:
       - run: |
@@ -140,7 +145,131 @@ test('a block scalar run counts as a lane', async () => {
 })
 
 test('a nested npm script chain resolves to the tool', async () => {
-  const wf = 'jobs:\n  test:\n    steps:\n      - run: npm run ci\n'
+  const wf = 'on: [push]\njobs:\n  test:\n    steps:\n      - run: npm run ci\n'
   const scripts = { ci: 'npm run lint:packs', 'lint:packs': 'packstruct lint packs --deep' }
   assert.deepEqual(await codes({ gates: { ...GATES, packstruct: true }, workflow: wf, scripts }), [])
+})
+
+test('a lane that only runs by hand refuses E_GATE_LANE_INERT', async () => {
+  const wf = `on: [workflow_dispatch]
+jobs:
+  test:
+    steps:
+      - run: npx packstruct lint packs
+`
+  const c = await codes({ gates: { ...GATES, packstruct: true }, workflow: wf })
+  assert.ok(c.includes('E_GATE_LANE_INERT'), JSON.stringify(c))
+  assert.ok(!c.includes('E_GATE_UNLANED'), JSON.stringify(c))
+})
+
+test('a tag-only push is not a gate', async () => {
+  const wf = `on:
+  push:
+    tags: ['v*']
+jobs:
+  test:
+    steps:
+      - run: npx packstruct lint packs
+`
+  assert.ok((await codes({ gates: { ...GATES, packstruct: true }, workflow: wf })).includes('E_GATE_LANE_INERT'))
+})
+
+test('continue-on-error is not a gate', async () => {
+  const wf = `on: [push]
+jobs:
+  test:
+    steps:
+      - run: npx packstruct lint packs
+        continue-on-error: true
+`
+  assert.ok((await codes({ gates: { ...GATES, packstruct: true }, workflow: wf })).includes('E_GATE_LANE_INERT'))
+})
+
+test('a literal if: false is not a gate', async () => {
+  const wf = `on: [push]
+jobs:
+  test:
+    steps:
+      - run: npx packstruct lint packs
+        if: false
+`
+  assert.ok((await codes({ gates: { ...GATES, packstruct: true }, workflow: wf })).includes('E_GATE_LANE_INERT'))
+})
+
+test('one live lane is enough when another is inert', async () => {
+  const wf = `on: [pull_request]
+jobs:
+  test:
+    steps:
+      - run: npx packstruct lint packs
+        continue-on-error: true
+      - run: npx packstruct lint packs --deep
+`
+  assert.deepEqual(await codes({ gates: { ...GATES, packstruct: true }, workflow: wf }), [])
+})
+
+test('a uses: action whose ref names the tool is a lane', async () => {
+  const wf = `on: [push]
+jobs:
+  test:
+    steps:
+      - uses: dhaupin/packstruct-action@abc123
+`
+  assert.deepEqual(await codes({ gates: { ...GATES, packstruct: true }, workflow: wf }), [])
+})
+
+test('working-directory resolves that package.json scripts', async () => {
+  const wf = `on: [push]
+jobs:
+  test:
+    steps:
+      - run: npm run gate
+        working-directory: web
+`
+  const files = { 'web/package.json': JSON.stringify({ scripts: { gate: 'packstruct lint packs' } }) }
+  assert.deepEqual(await codes({ gates: { ...GATES, packstruct: true }, workflow: wf, files }), [])
+})
+
+test('a run key under with: is not a step command', async () => {
+  const wf = `on: [push]
+jobs:
+  test:
+    steps:
+      - uses: actions/checkout@abc123
+        with:
+          run: npx packstruct lint packs
+`
+  assert.ok((await codes({ gates: { ...GATES, packstruct: true }, workflow: wf })).includes('E_GATE_UNLANED'))
+})
+
+test('a commented-out command inside a run block is not a lane', async () => {
+  const wf = `on: [push]
+jobs:
+  test:
+    steps:
+      - run: |
+          # npx packstruct lint packs
+          echo done
+`
+  assert.ok((await codes({ gates: { ...GATES, packstruct: true }, workflow: wf })).includes('E_GATE_UNLANED'))
+})
+
+test('a composite action lane is read from .github/actions', async () => {
+  const dir = tree({
+    gates: { ...GATES, packstruct: true },
+    files: {
+      '.github/actions/gate/action.yml': `name: gate
+runs:
+  using: composite
+  steps:
+    - run: npx packstruct lint packs
+      shell: bash
+`,
+    },
+  })
+  try {
+    assert.deepEqual((await run(dir)).map((f) => f.code), [])
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
