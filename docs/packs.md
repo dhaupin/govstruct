@@ -2,7 +2,7 @@
 permalink: packs/
 layout: default
 title: Packs
-description: The extension surface - ten SPEC v1 check-profile packs over the tree and one crashtest lane that attacks govstruct lint with a hostile member-block corpus, gated by a committed verdict ledger.
+description: The extension surface - fourteen SPEC v1 check-profile packs over the tree and one crashtest lane that attacks govstruct lint with a hostile member-block corpus, gated by a committed verdict ledger.
 nav_order: 3
 ---
 
@@ -14,7 +14,7 @@ A pack is a self-contained bundle that loads into a host's runner and proves the
 
 ## What ships today
 
-govstruct ships ten check-profile packs plus one crashtest lane:
+govstruct ships fourteen check-profile packs plus one crashtest lane:
 
 | Pack | What it verifies |
 |---|---|
@@ -22,9 +22,13 @@ govstruct ships ten check-profile packs plus one crashtest lane:
 | `env-shapes` | Environment-key declarations: every key a member claims is declared once, in the shared block. |
 | `floor-shapes` | Engine floors: a floor bump propagates through the dependency graph, never drifts silently. |
 | `hygiene-shapes` | Tree hygiene: no stray build product, lockfile, or repo-bound internal in a shipped surface. |
+| `iso-shapes` | The ISO evidence map: a clause with no surface, or a refusal with no resolution, refuses by name. |
+| `lane-shapes` | The gate declarations: a gate the config marks true has a CI lane invoking its tool, and a lane running a tool the config marks false is drift. |
 | `naming-shapes` | The naming contract: ids, aliases, and file names agree with the roster grammar. |
 | `pin-shapes` | Pin style: pins, never floats, so every dependency and workflow `uses:` carries an exact rev. |
 | `style-shapes` | The shared source-consistency rules, enforced as a pack rather than a fifth app. |
+| `surface-shapes` | The surface stability contract: an emitted surface that drops or retypes a promised field refuses by name. |
+| `template-shapes` | The template pin floors: a starter pin that drifts below the floor its compliance block declares refuses by name. |
 | `test-shapes` | The test floor: every member carries a real test suite, not a green stub. |
 | `version-shapes` | Version truth: package.json is the single version source, and a living surface cannot hand-copy it. |
 | `a11y-shapes` | The emitted pane's floor: a named landmark, a real anchor per row, a visible focus ring, keyed strings, and a locale fallback. |
