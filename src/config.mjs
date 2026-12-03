@@ -64,7 +64,7 @@ export function loadConfig(target = '.') {
     throw new Refusal('E_CONFIG_INVALID', `config schemaVersion must be 1 (got ${JSON.stringify(raw.schemaVersion)})`)
   }
   const config = merge(DEFAULTS, raw)
-  return { root, path, config }
+  return { root, path, config, raw }
 }
 
 /** Resolve a config-relative path against the project root. */

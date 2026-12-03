@@ -414,6 +414,8 @@
     "E_FLEET_LOCK_MISSING": { "clause": "9001-7.5.3", "action": "a member in the fleet has no lock receipt; run govstruct lock in that member" },
     "E_FLEET_PIN_STYLE_DRIFT": { "clause": "9001-8.4", "action": "a fleet pin is a range, not an exact version; pin the exact version" },
     "E_FLEET_VERSION_DRIFT": { "clause": "9001-8.4", "action": "a fleet member's version disagrees with the suite roll-up; reconcile the two" },
+    "E_GATE_LANE_UNDECLARED": { "clause": "9001-9.1", "action": "a CI lane invokes a companion tool the config marks false; declare the gate true or drop the lane - the config is the one map of what CI runs" },
+    "E_GATE_UNLANED": { "clause": "9001-9.1", "action": "a gate the config declares true has no CI lane invoking its tool; add the lane or set the gate false - a gate nobody runs is a claim, not a control" },
     "E_GRANT_DUPLICATE": { "clause": "27001-A.8.2", "action": "a grant is listed twice; remove the duplicate" },
     "E_GRANT_SCOPE_EMPTY": { "clause": "27001-A.8.2", "action": "a grant carries no scope; give it the narrowest scope that works" },
     "E_GRANT_UNKNOWN_KIND": { "clause": "27001-A.8.2", "action": "a grant kind is outside the governed vocabulary; widen the vocabulary deliberately or drop it" },

@@ -16,9 +16,15 @@ jobs:
         with: { node-version: 20 }
       - run: npm install --no-fund --no-audit
       - run: npm test
-      # The check host over the nine source-consistency packs.
+      # The check host over the source-consistency packs.
       - name: check battery
         run: npm run check
+      # The companion lane the config declares (gates.packstruct): the packs
+      # are linted by the exact packstruct devDependency, so a pack that fails
+      # the SPEC v1 grammar cannot reach the check host. crashtest has its own
+      # workflow (crashtest.yml).
+      - name: pack lint (packstruct, the SPEC v1 contract)
+        run: npm run lint:packs
       # The rig gates: the docs lint, the birth gate (SHA-pinned actions),
       # the brand census (identity lives once, in site.config.js), the paint
       # scheme parity, and the sync drift check over the derived surfaces.

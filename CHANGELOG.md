@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added: `lane-shapes` - the gate declarations must match the CI lanes (issue #43)
+
+`govstruct.config.json` declares which companion tools gate the tree (`gates.packstruct` / `gates.crashtest` / `gates.poststruct`), and nothing read the claim. A stale flag could sit in the config while the workflow ran something else: vant declares all three false while its `test.yml` runs all three, and govstruct declared two true while its own `test.yml` ran neither (crashtest had a separate workflow, and packstruct had no lane at all).
+
+The new `packs/public/lane-shapes` pack makes the claim checkable. A gate declared true must have a workflow `run:` command that invokes the tool, directly or through an `npm run` script it resolves; a lane that invokes a tool the config marks false is drift. Only what the file declares counts: a config with no `gates` block makes no claim, so the pack stays quiet. Detection is conservative on purpose: only command text counts (never a step name or a comment), an install is not a run, and block scalars and nested script chains resolve. Two registered refusals carry the verdicts, `E_GATE_UNLANED` and `E_GATE_LANE_UNDECLARED`, and both map to the 9001-9.1 clause in the ISO profile.
+
+govstruct's own tree is now honest by the pack's reading: `test.yml` runs `npm run lint:packs` against the exact `packstruct` devDependency, and the crashtest lane runs the exact `crashtest` devDependency (1.4.0, was 1.3.0, which had drifted from the pin the repo installs). Both ways in the battery: nine cases in `test/lane-shapes.test.mjs`, and the pack-count pin moves to fourteen.
+
 ### Changed (2026-12-02)
 
 - **The arm-gated eyestruct row moves to 1.4.0.** `test.yml` installs `eyestruct@1.4.0` (was `1.1.0`). 1.4.0 is additive, so the browserless `gate` reads the committed ledger unchanged, and the row stays arm-gated on `labs/.eyes/manifest.yml`.
