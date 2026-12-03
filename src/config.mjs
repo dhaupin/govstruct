@@ -43,7 +43,8 @@ function merge(base, over) {
 
 /**
  * Load the config from `root` (a directory) or an explicit file path.
- * Returns { root, path, config } where root is the resolved project root.
+ * Returns { root, path, config, raw } where root is the resolved project root
+ * and raw is the file's own declarations, before the suite defaults merge.
  * Throws a Refusal when the file is absent or malformed.
  */
 export function loadConfig(target = '.') {
@@ -62,6 +63,20 @@ export function loadConfig(target = '.') {
   }
   if (raw.schemaVersion !== 1) {
     throw new Refusal('E_CONFIG_INVALID', `config schemaVersion must be 1 (got ${JSON.stringify(raw.schemaVersion)})`)
+  }
+  // A gate flag is a claim about CI. A quoted "true" is neither true nor
+  // false, so it would silently drop both the gate and the lane check.
+  // Unknown boolean keys stay allowed: a future tool's gate needs no loader
+  // change.
+  if (raw.gates !== undefined && raw.gates !== null) {
+    if (typeof raw.gates !== 'object' || Array.isArray(raw.gates)) {
+      throw new Refusal('E_CONFIG_INVALID', `gates must be an object of boolean flags (got ${JSON.stringify(raw.gates)})`)
+    }
+    for (const [key, value] of Object.entries(raw.gates)) {
+      if (typeof value !== 'boolean') {
+        throw new Refusal('E_CONFIG_INVALID', `gates.${key} must be a boolean (got ${JSON.stringify(value)})`)
+      }
+    }
   }
   const config = merge(DEFAULTS, raw)
   return { root, path, config, raw }

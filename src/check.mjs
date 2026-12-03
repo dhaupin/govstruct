@@ -8,8 +8,9 @@
 //
 // The interop law governs the crossing: govstruct never imports a sibling
 // to check a sibling - it invokes the sibling's public CLI. When packstruct
-// is present, `check` shells `packstruct lint packs --deep`; the built-in
-// checks below run regardless, so the verb works with zero devDeps.
+// is present, `check` shells `packstruct lint packs --deep` over the same
+// packs. The packs ARE the checks: zero packs is a refusal (E_NO_PACKS),
+// never a green run over nothing.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'

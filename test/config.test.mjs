@@ -57,3 +57,35 @@ test('a scalar override of a null-default config key merges cleanly (iso.profile
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('a non-boolean gate refuses E_CONFIG_INVALID', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govstruct-cfg-'))
+  try {
+    writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify({ schemaVersion: 1, gates: { packstruct: 'true' } }))
+    assert.throws(() => loadConfig(dir), (e) => e.code === 'E_CONFIG_INVALID' && /gates\.packstruct/.test(e.message))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('a gates array refuses E_CONFIG_INVALID', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govstruct-cfg-'))
+  try {
+    writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify({ schemaVersion: 1, gates: [] }))
+    assert.throws(() => loadConfig(dir), (e) => e.code === 'E_CONFIG_INVALID' && /gates must be an object/.test(e.message))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('a boolean gate for a future tool loads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govstruct-cfg-'))
+  try {
+    writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify({ schemaVersion: 1, gates: { packstruct: true, futuretool: false } }))
+    const { config } = loadConfig(dir)
+    assert.equal(config.gates.packstruct, true)
+    assert.equal(config.gates.futuretool, false)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

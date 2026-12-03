@@ -273,3 +273,9 @@ runs:
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('an expression working-directory falls back to the root scripts', async () => {
+  const wf = 'on: [push]\njobs:\n  test:\n    steps:\n      - run: npm run gate\n        working-directory: ${{ matrix.dir }}\n'
+  const scripts = { gate: 'packstruct lint packs' }
+  assert.deepEqual(await codes({ gates: { ...GATES, packstruct: true }, workflow: wf, scripts }), [])
+})

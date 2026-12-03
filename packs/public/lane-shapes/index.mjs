@@ -371,6 +371,9 @@ function ifFalse(v) {
 
 function scriptsAt(ctx, dir) {
   const clean = (dir ?? '').replace(/^\.\//, '').replace(/\/$/, '')
+  // An expression path is unknowable at read time; npm walks up, so the root
+  // scripts are the honest fallback rather than a missed lane.
+  if (clean.includes('${{')) return scriptsAt(ctx, null)
   const path = clean ? `${clean}/package.json` : 'package.json'
   if (!ctx.exists(path)) return {}
   try {
