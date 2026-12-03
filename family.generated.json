@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "by": "railyard",
+  "verb": "family.sync",
+  "source": "family/",
+  "algorithm": "sha256 over govstruct.config.json, then a NUL byte and the bytes of each sorted members/*.json and compliance/*.json",
+  "checksum": "sha256:f17b4afd914bab7481bb2566983ee5512e1c99202871dab19d0fd4646932d139",
+  "members": 26,
+  "compliance": 26
+}
