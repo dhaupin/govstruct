@@ -11,7 +11,7 @@
   "home": null,
   "blurb": "The site rig: one config file, four verbs, two surfaces, zero hand-editing of brand data.",
   "icon": "coreforge",
-  "order": 7,
+  "order": 2,
   "status": "Live",
   "section": "open-source",
   "needs": [

@@ -121,14 +121,16 @@ export function fleetMeter(target = '.', { roots = {} } = {}) {
       bag.add('E_FLEET_CI_SHAPE_DRIFT', msg, { id: m.id, declared: declaredCi, live: facts.workflows })
     }
 
-    // S3: the companion pin style vs the declared pin.
+    // S3: the companion pin style vs the declared pin. The pin names its own
+    // package; there is no family default, so an unnamed pin is not measured.
     const declaredPin = comp?.pins?.find((p) => p && p.kind === 'companion') ?? null
+    const pinName = typeof declaredPin?.name === 'string' && declaredPin.name.trim() ? declaredPin.name.trim() : null
     row.surfaces.pin = { declared: declaredPin?.style ?? null, live: null, known: false }
-    if (facts.present && declaredPin?.style && facts.hasPackageJson) {
-      const style = pinStyle(knownRoot, declaredPin.name ?? 'packstruct')
+    if (facts.present && pinName && declaredPin?.style && facts.hasPackageJson) {
+      const style = pinStyle(knownRoot, pinName)
       row.surfaces.pin = { declared: declaredPin.style, live: style, known: style !== null }
       if (style && style !== declaredPin.style) {
-        const msg = `${m.id} pins ${declaredPin.name ?? 'packstruct'} as "${style}", declared "${declaredPin.style}" (S3)`
+        const msg = `${m.id} pins ${pinName} as "${style}", declared "${declaredPin.style}" (S3)`
         drifts.push(msg)
         bag.add('E_FLEET_PIN_STYLE_DRIFT', msg, { id: m.id, declared: declaredPin.style, live: style })
       }

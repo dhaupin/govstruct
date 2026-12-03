@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "A sync product running on its own domain, with a private repository.",
   "icon": "weisync",
-  "order": 17,
+  "order": 21,
   "status": "Live",
   "section": "proprietary",
   "needs": [],

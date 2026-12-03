@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "The .tres relation standard: one edge grammar, one resolution contract, many hosts. Speaks packstruct v1 as both host and producer.",
   "icon": "tresridge",
-  "order": 26,
+  "order": 25,
   "status": "Live",
   "section": "open-source",
   "needs": [

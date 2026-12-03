@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "A hole to drop an audit through: inspect what a build actually shipped.",
   "icon": "audithole",
-  "order": 15,
+  "order": 14,
   "status": "Live",
   "section": "open-source",
   "needs": [],

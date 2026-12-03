@@ -50,8 +50,11 @@ test('lint honors a positional target: a broken fixture refuses', () => {
 test('doctor honors a positional target', () => {
   assert.equal(run(['doctor', 'test/fixtures/clean']).status, 0)
 })
-test('check honors a positional target', () => {
-  assert.equal(run(['check', 'test/fixtures/clean']).status, 0)
+test('check honors a positional target, and refuses a tree with no packs', () => {
+  assert.equal(run(['check']).status, 0)
+  const r = run(['check', 'test/fixtures/clean'])
+  assert.equal(r.status, 1)
+  assert.match(r.stdout, /E_NO_PACKS/)
 })
 test('stamp with no record file exits 2 (usage)', () => {
   assert.equal(run(['stamp']).status, 2)

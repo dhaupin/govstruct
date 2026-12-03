@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "A thread shaping tool, in beta, with a private repository.",
   "icon": "threadforge",
-  "order": 16,
+  "order": 22,
   "status": "Beta",
   "section": "proprietary",
   "needs": [],

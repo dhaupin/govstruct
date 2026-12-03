@@ -19,7 +19,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import yaml from 'js-yaml'
+import { load } from 'js-yaml'
 import { resolveRoot } from './root.mjs'
 
 // A YAML scalar is unsafe unquoted when it contains a colon+space (the value
@@ -181,7 +181,7 @@ let drifted = 0
 function assertParseable(rel, text) {
   if (!rel.endsWith('.yml') && !rel.endsWith('.yaml')) return
   try {
-    yaml.load(text)
+    load(text)
   } catch (e) {
     console.error(`sync: ${rel} would not parse as YAML - fix site.config.js or the render (${e.message})`)
     process.exit(1)

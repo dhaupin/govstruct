@@ -2,7 +2,7 @@
 // bin/cli.mjs - the govstruct CLI, zero dependencies.
 //
 //   govstruct lint                 # manifest grammar
-//   govstruct render <target>      # react | partial | readme | registry
+//   govstruct render <target>      # apps | react | partial | docs | readme | registry
 //   govstruct doctor [--suite] [--fleet]  adopter checksum gate, suite-wide truth battery, or the fleet drift meter
 //   govstruct doctor --network [--concurrency N] [--per-member]  the online leg (N races the member probes)
 //   govstruct check                # the compliance shape packs
@@ -49,7 +49,7 @@ const usage = () => {
   console.error(`Usage: govstruct <verb> [options]
 
   lint                 validate the manifest grammar
-  render <target>      emit react | partial | readme | registry
+  render <target>      emit apps | react | partial | docs | readme | registry
   doctor [--suite] [--fleet] [--adopters] [--network] [--concurrency N] [--per-member]  adopter checksum gate, suite battery, fleet drift meter, adopter pin gate, or the online leg (N races the member probes; --per-member adds an accounting table)
   check                run the compliance shape packs
   registry             emit the suite roll-up (env / pins / floors / versions)
@@ -148,7 +148,7 @@ async function main() {
       case 'render': {
         const target = rest.find((a) => !a.startsWith('-'))
         rejectUnknownFlags(rest, ['--json', '--write', '--out'])
-        if (!target) usageError('render needs a target: apps | react | partial | readme | registry')
+        if (!target) usageError('render needs a target: apps | react | partial | docs | readme | registry')
         if (!(target in SURFACES)) usageError(`unknown render target "${target}" (have: ${Object.keys(SURFACES).join(', ')})`)
         const outIdx = rest.indexOf('--out')
         const out = outIdx !== -1 ? rest[outIdx + 1] : null

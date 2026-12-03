@@ -8,8 +8,9 @@
 //
 // The interop law governs the crossing: govstruct never imports a sibling
 // to check a sibling - it invokes the sibling's public CLI. When packstruct
-// is present, `check` shells `packstruct lint packs --deep`; the built-in
-// checks below run regardless, so the verb works with zero devDeps.
+// is present, `check` shells `packstruct lint packs --deep` over the same
+// packs. The packs ARE the checks: zero packs is a refusal (E_NO_PACKS),
+// never a green run over nothing.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -85,14 +86,21 @@ export async function loadCheckPacks(root) {
  * more finding rows ({ code, message, path }).
  */
 export async function runChecks(target = '.', { json = false, packsDir } = {}) {
-  const { root, config } = loadConfig(target)
-  const { packs, bag } = await loadCheckPacks(packsDir ?? root)
+  const { root, config, raw } = loadConfig(target)
+  const packRoot = packsDir ?? root
+  const { packs, bag } = await loadCheckPacks(packRoot)
+  if (packs.length === 0) {
+    // A green run over zero packs proves nothing (the family law: a check
+    // that never fails proves nothing). Name it instead of exiting 0.
+    bag.add('E_NO_PACKS', `no check-profile packs under ${join(packRoot, 'packs', 'public')} - govstruct init scaffolds the shape packs`)
+  }
   const lines = []
   const results = []
   const { manifest } = loadManifest(root, { root, config })
   const ctx = {
     root,
     config,
+    rawConfig: raw,
     readFile: (p) => readFileSync(join(root, p), 'utf8'),
     exists: (p) => existsSync(join(root, p)),
     readdir: (p = '.') => readdirSync(join(root, p)),
