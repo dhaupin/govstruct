@@ -1,0 +1,17 @@
+{
+  "id": "synmergia",
+  "name": "Synmergia",
+  "role": "product",
+  "url": "https://synmergia.com",
+  "repo": "dhaupin/synmergia",
+  "npm": null,
+  "aliases": [],
+  "home": null,
+  "blurb": "The reference deployment: 55 families, 344 edges; the runtime loader, the authoring baseline and the public Codex all read the declaration. Its agents rename the existing /web before joining the shell.",
+  "icon": "synmergia",
+  "order": 27,
+  "status": "Live",
+  "section": "proprietary",
+  "needs": [],
+  "grants": []
+}

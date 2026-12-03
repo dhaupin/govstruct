@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
+### Added: Synmergia joins the roster
+
+- The 27th member (`synmergia`) carries its repo, URL, role, order, and compliance block; the railyard family pack moves to 1.0.3 with the same member and compliance block.
+- `apps.json`, `registry.json`, `registry.v1.json`, and `family.generated.json` are regenerated; `check:family` passes against the railyard sync receipt.
+
+### Tests
+
+- 332 pass.
+
 ## [1.1.2] - 2026-12-03
 
 ### Changed: the suite launcher sits left of the menu trigger
