@@ -97,7 +97,8 @@
           "npm"
         ],
         "note": "the rename landed: the repo (dhaupin/coreforge) and the domain (coreforge.creadev.org) are live. The npm name coreforge is declared but not yet published - the tool releases as 1.0.0 in the rename cut."
-      }
+      },
+      "note": "the rename landed; the npm name coreforge is published. The white-label + update cut released 1.0.1 on 2026-12-03: a neutral template, a stamp receipt, and `coreforge update`."
     },
     {
       "id": "monoforge",
