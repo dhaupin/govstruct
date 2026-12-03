@@ -23,6 +23,7 @@ Prose on these pages flows - paragraphs keep their natural length, and nothing i
 
 | post | version | live |
 | --- | --- | --- |
+| [Announcing govstruct v1.2.0](/govstruct/discussions/announcing-v1.2.0/) | 1.2.0 | staged pending npm |
 | [Announcing govstruct v1.1.2](/govstruct/discussions/announcing-v1.1.2/) | 1.1.2 | 2026-12-03 on npm |
 | [Announcing govstruct v1.1.1](/govstruct/discussions/announcing-v1.1.1/) | 1.1.1 | 2026-11-13 on npm |
 | [Announcing govstruct v1.1.0](/govstruct/discussions/announcing-v1.1.0/) | 1.1.0 | 2026-11-06 on npm |
