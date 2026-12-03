@@ -18,6 +18,8 @@ govstruct's own tree is now honest by the pack's reading: `test.yml` runs `npm r
 
 ### Changed (2026-12-02)
 
+- **A gate flag must be a boolean (`E_CONFIG_INVALID`).** `gates: { "packstruct": "true" }` used to load and then quietly disable both the gate and the lane check, because a string is neither `true` nor `false`. The loader now refuses a non-boolean gate (and a non-object `gates` block) by name, so a malformed flag cannot silently drop a control. Unknown boolean keys stay allowed, so a future tool's gate needs no loader change. An expression `working-directory` now falls back to the root `package.json` scripts rather than missing the lane.
+
 - **`check` over zero packs is now a refusal (`E_NO_PACKS`), and `init` scaffolds the shape packs.** A freshly scaffolded family used to print `0 pack(s)` and exit 0 - the green stub the family law names. `runChecks` refuses when no check-profile pack loads, and `govstruct init` copies `floor-shapes`, `env-shapes`, `pin-shapes`, and `version-shapes` into `packs/public/`, so a stranger's first `check` runs four packs and five checks. A tree that relied on `check` with no packs must scaffold them; the refusal is the point.
 
 - **js-yaml 5, the devDependency only.** `scripts/sync.mjs` imports the named `load` instead of the default export v5 removed; the `require` in `scripts/check-birth-gate.cjs` is unchanged because v5 still ships a CommonJS entry. Both lanes parse every committed workflow and derived surface in the battery, so the stricter v5 parser is exercised rather than assumed. Supersedes #67.
