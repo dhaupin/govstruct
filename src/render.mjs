@@ -23,7 +23,9 @@ import { rollupAddress } from './address.mjs'
 export function manifestChecksum(manifest) {
   const canonical = JSON.stringify({
     schemaVersion: manifest.schemaVersion,
-    family: manifest.family,
+    // Only the family fields the surfaces project: a config-only fact
+    // (e.g. family.github) must not invalidate every emitted artifact.
+    family: { name: manifest.family?.name, title: manifest.family?.title },
     members: manifest.members.map((m) => ({
       id: m.id, name: m.name, role: m.role, url: m.url, repo: m.repo,
       npm: m.npm, aliases: m.aliases ?? [], home: m.home ?? null,
@@ -201,7 +203,9 @@ export function renderRegistry(manifest) {
     // rendering of it. `generated.manifest` is the copy a consumer proves.
     generated: { by: 'govstruct', surface: 'registry', manifest: checksum },
     address,
-    family: manifest.family,
+    // Only the family fields the surfaces project: a config-only fact
+    // (e.g. family.github) must not invalidate every emitted artifact.
+    family: { name: manifest.family?.name, title: manifest.family?.title },
     memberCount: manifest.memberCount,
     order: manifest.order,
     graph: manifest.order.map((id) => ({ id, needs: needs.get(id) ?? [], neededBy: dependents.get(id) ?? [] })),
@@ -222,7 +226,9 @@ export function renderApps(manifest, compliance = {}) {
     schemaVersion: 1,
     generated: { by: 'govstruct', surface: 'apps', manifest: checksum },
     address: rollupAddress(manifest),
-    family: manifest.family,
+    // Only the family fields the surfaces project: a config-only fact
+    // (e.g. family.github) must not invalidate every emitted artifact.
+    family: { name: manifest.family?.name, title: manifest.family?.title },
     memberCount: manifest.memberCount,
     order: manifest.order,
     members: manifest.members,

@@ -104,3 +104,10 @@ test('the emitted react STYLE constant embeds the whole pane stylesheet', () => 
   assert.ok(m, 'react surface has no STYLE template literal')
   assert.equal(m[1], PANE_CSS)
 })
+
+test('a family fact the surfaces do not project does not move the checksum', () => {
+  const m = manifest()
+  const withOrg = structuredClone(m)
+  withOrg.family.github = 'acme'
+  assert.equal(manifestChecksum(m), manifestChecksum(withOrg))
+})
