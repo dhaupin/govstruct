@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed (2026-12-02)
 
+- **js-yaml 5, the devDependency only.** `scripts/sync.mjs` imports the named `load` instead of the default export v5 removed; the `require` in `scripts/check-birth-gate.cjs` is unchanged because v5 still ships a CommonJS entry. Both lanes parse every committed workflow and derived surface in the battery, so the stricter v5 parser is exercised rather than assumed. Supersedes #67.
+
 - **The arm-gated eyestruct row moves to 1.4.0.** `test.yml` installs `eyestruct@1.4.0` (was `1.1.0`). 1.4.0 is additive, so the browserless `gate` reads the committed ledger unchanged, and the row stays arm-gated on `labs/.eyes/manifest.yml`.
 
 - **Agent time is a house rule.** `AGENTS.md` carries the maintainer policy near the top: stop when done, stop when stuck, spend budget on understanding, leave the trail. It is prose policy, not a battery check (railyard#125).
