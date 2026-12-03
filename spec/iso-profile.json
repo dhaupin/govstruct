@@ -447,6 +447,7 @@
     "E_NEEDS_SELF": { "clause": "9001-4.4", "action": "a member depends on itself; remove the self-edge" },
     "E_NEEDS_UNKNOWN": { "clause": "9001-4.4", "action": "a member needs a non-member; add the member or drop the edge" },
     "E_NETWORK_DISABLED": { "clause": "9001-8.4", "action": "a network check ran without --network; opt in explicitly - the default posture is no socket" },
+    "E_NO_PACKS": { "clause": "9001-8.7", "action": "the check host loaded no check-profile packs; scaffold them with govstruct init or copy a shape pack - a green run over zero packs is not a control" },
     "E_NPM_MISSING": { "clause": "9001-8.4", "action": "a member declares an npm name that is unclaimed; claim it or fix the name" },
     "E_ORDER_COLLISION": { "clause": "9001-4.4", "action": "two members share an order value; give each a distinct order" },
     "E_ORDER_MISSING": { "clause": "9001-4.4", "action": "a member has no order; add a non-negative integer" },
