@@ -20,7 +20,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "prepublishOnly": "npm test && npm run lint:docs && npm run check:rig",
+    "prepublishOnly": "npm test && npm run lint:docs && npm run check:rig && npm run doctor",
     "lint": "node bin/cli.mjs lint",
     "check": "npm run lint:pins && npm run lint:prestruct-pins && node bin/cli.mjs check && npm run check:family",
     "doctor": "node bin/cli.mjs doctor",
