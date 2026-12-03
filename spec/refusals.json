@@ -59,6 +59,7 @@
       "E_NEEDS_SELF": "a member declares a dependency on itself",
       "E_NEEDS_UNKNOWN": "needs names a member that is not in the roster",
       "E_NETWORK_DISABLED": "a network check was requested without --network",
+      "E_NO_PACKS": "the check host loaded no check-profile packs, so a green run would prove nothing",
       "E_NPM_MISSING": "a member declares an npm name that does not exist on the registry (online mode only)",
       "E_ORDER_COLLISION": "two members share an order within a section",
       "E_ORDER_MISSING": "order is absent where the section requires explicit ordering",

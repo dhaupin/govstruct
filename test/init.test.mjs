@@ -4,11 +4,12 @@
 // for a stranger with no Creadev-shaped assumptions.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { init } from '../src/init.mjs'
 import { lint } from '../src/lint.mjs'
+import { runChecks } from '../src/check.mjs'
 
 test('init scaffolds a family that lints green', () => {
   const dir = mkdtempSync(join(tmpdir(), 'govstruct-init-'))
@@ -31,6 +32,22 @@ test('init refuses to overwrite an existing config without --force', () => {
     init(dir)
     assert.equal(init(dir).ok, false)
     assert.equal(init(dir, { force: true }).ok, true)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('init scaffolds the four shape packs so check is real', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govstruct-init-'))
+  try {
+    const r = init(dir)
+    for (const name of ['floor-shapes', 'env-shapes', 'pin-shapes', 'version-shapes']) {
+      assert.ok(r.files.includes(`packs/public/${name}/`), `${name} listed`)
+      assert.ok(existsSync(join(dir, 'packs', 'public', name, 'pack.json')), `${name} written`)
+    }
+    const c = await runChecks(dir)
+    assert.equal(c.ok, true, JSON.stringify(c.refusals.map((x) => x.code)))
+    assert.ok(c.results.length >= 4, `checks ran: ${c.results.length}`)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

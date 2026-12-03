@@ -86,7 +86,13 @@ export async function loadCheckPacks(root) {
  */
 export async function runChecks(target = '.', { json = false, packsDir } = {}) {
   const { root, config, raw } = loadConfig(target)
-  const { packs, bag } = await loadCheckPacks(packsDir ?? root)
+  const packRoot = packsDir ?? root
+  const { packs, bag } = await loadCheckPacks(packRoot)
+  if (packs.length === 0) {
+    // A green run over zero packs proves nothing (the family law: a check
+    // that never fails proves nothing). Name it instead of exiting 0.
+    bag.add('E_NO_PACKS', `no check-profile packs under ${join(packRoot, 'packs', 'public')} - govstruct init scaffolds the shape packs`)
+  }
   const lines = []
   const results = []
   const { manifest } = loadManifest(root, { root, config })

@@ -45,6 +45,8 @@ npx crashtest run   # the dogfood: hostile member blocks over the CLI
 
 The check host reads each pack's declared checks over the tree. The crashtest lane drives `govstruct lint` in-process over the corpus. The exit contract is `0` on green, `1` on findings.
 
+A tree with no check-profile packs refuses `E_NO_PACKS` rather than reporting a green run over nothing. `govstruct init` scaffolds the four shape packs (`floor-shapes`, `env-shapes`, `pin-shapes`, `version-shapes`), so a stranger's first `govstruct check` runs four packs and five checks.
+
 ## The verdict taxonomy
 
 Every scenario lands in exactly one of four buckets:
