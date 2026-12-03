@@ -30,6 +30,20 @@ govstruct verdict rollup       # read fresh receipts, poll the rest (the verdict
 govstruct impact <id>          # the propagation path: who depends on <id>
 ```
 
+### Config
+
+`govstruct.config.json` is the only required input. The keys that change behavior:
+
+| Key | Default | What it does |
+|---|---|---|
+| `members.dir` | `members` | where the member blocks live |
+| `compliance.dir` | `compliance` | where the compliance blocks live |
+| `family.github` | unset | the GitHub org `names --network` probes; unset skips the GitHub leg as a named state, never a guessed org |
+| `gates.<tool>` | suite defaults | which companion tools the tree claims to gate; must be booleans (a quoted `"true"` is `E_CONFIG_INVALID`) |
+| `iso.enabled` / `iso.profile` | `true` / shipped | the ISO evidence profile |
+| `names.reserved` | `[]` | ids the family has claimed but not shipped |
+| `adopters.list` | `[]` | members that consume the suite roll-up |
+
 Exit codes are the family ladder: `0` all honored, `1` any refusal, `2` usage error. Every refusal carries a code from [`spec/refusals.json`](./spec/refusals.json) (the shared vocabulary); a code the vocabulary does not name is itself refused.
 
 **Status:** 1.1.1, pre-alpha - first build complete (all verbs green). The release ladder is in [`DEPLOY.md`](./DEPLOY.md): 0.9.x publishes manually with `npm publish` (the OIDC lane refuses 0.x), and 1.0.0+ publishes from `v*` tags. The design lives in [`labs/prd-govstruct.md`](./labs/prd-govstruct.md).

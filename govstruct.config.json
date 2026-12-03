@@ -3,7 +3,8 @@
   "schemaVersion": 1,
   "family": {
     "name": "dhaupin",
-    "title": "The dhaupin struct family"
+    "title": "The dhaupin struct family",
+    "github": "dhaupin"
   },
   "members": {
     "dir": "members"
