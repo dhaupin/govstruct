@@ -23,7 +23,7 @@ govstruct ships fourteen check-profile packs plus one crashtest lane:
 | `floor-shapes` | Engine floors: a floor bump propagates through the dependency graph, never drifts silently. |
 | `hygiene-shapes` | Tree hygiene: no stray build product, lockfile, or repo-bound internal in a shipped surface. |
 | `iso-shapes` | The ISO evidence map: a clause with no surface, or a refusal with no resolution, refuses by name. |
-| `lane-shapes` | The gate declarations: a gate the config marks true has a CI lane invoking its tool, and a lane running a tool the config marks false is drift. |
+| `lane-shapes` | The gate declarations: a gate the config marks true has a CI lane invoking its tool that can actually fail (push or pull_request, no `continue-on-error`, no literal `if: false`), and a lane running a tool the config marks false is drift. |
 | `naming-shapes` | The naming contract: ids, aliases, and file names agree with the roster grammar. |
 | `pin-shapes` | Pin style: pins, never floats, so every dependency and workflow `uses:` carries an exact rev. |
 | `style-shapes` | The shared source-consistency rules, enforced as a pack rather than a fifth app. |
