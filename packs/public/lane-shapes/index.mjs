@@ -15,10 +15,10 @@
 // and an install is not a run, so `npm install --no-save packstruct@1.1.4`
 // does not satisfy the packstruct lane.
 //
-// The config defaults are declarations too (`packstruct` and `crashtest`
-// true, `poststruct` false), so a tree with no `gates` block is held to the
-// suite's default stance. `govstruct init` writes all three false for a new
-// project, which is the honest starting point for a repo with no lanes yet.
+// Only what the config FILE declares counts. The loader merges the suite
+// defaults (`packstruct` and `crashtest` true), but a default is not a claim
+// the tree made, so a config with no `gates` block is left alone. `govstruct
+// init` writes all three false for a new project.
 
 const TOOLS = ['packstruct', 'crashtest', 'poststruct']
 
@@ -105,13 +105,19 @@ export function laneText(ctx) {
   return withScripts(commands, scriptsOf(ctx)).join('\n')
 }
 
+/** The gates the config file declares (never the loader's defaults). */
+function declaredGates(ctx) {
+  const gates = ctx.rawConfig?.gates ?? (ctx.rawConfig ? {} : ctx.config?.gates)
+  return gates && typeof gates === 'object' && !Array.isArray(gates) ? gates : {}
+}
+
 export default {
   checks: [
     {
       id: 'gate-has-lane',
       description: 'every gate the config declares true has a CI lane that invokes its tool',
       run: (ctx) => {
-        const gates = ctx.config?.gates ?? {}
+        const gates = declaredGates(ctx)
         const text = laneText(ctx)
         const findings = []
         for (const tool of TOOLS) {
@@ -130,15 +136,15 @@ export default {
       id: 'lane-is-declared',
       description: 'a CI lane that invokes a companion tool is declared in the config gates',
       run: (ctx) => {
-        const gates = ctx.config?.gates ?? {}
+        const gates = declaredGates(ctx)
         const text = laneText(ctx)
         const findings = []
         for (const tool of TOOLS) {
-          if (gates[tool] === true) continue
+          if (gates[tool] !== false) continue
           if (INVOKE[tool].test(text)) {
             findings.push({
               code: 'E_GATE_LANE_UNDECLARED',
-              message: `a CI lane invokes ${tool} but gates.${tool} is ${gates[tool] === false ? 'false' : 'unset'}`,
+              message: `a CI lane invokes ${tool} but gates.${tool} is false`,
             })
           }
         }

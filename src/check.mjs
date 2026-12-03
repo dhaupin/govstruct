@@ -85,7 +85,7 @@ export async function loadCheckPacks(root) {
  * more finding rows ({ code, message, path }).
  */
 export async function runChecks(target = '.', { json = false, packsDir } = {}) {
-  const { root, config } = loadConfig(target)
+  const { root, config, raw } = loadConfig(target)
   const { packs, bag } = await loadCheckPacks(packsDir ?? root)
   const lines = []
   const results = []
@@ -93,6 +93,7 @@ export async function runChecks(target = '.', { json = false, packsDir } = {}) {
   const ctx = {
     root,
     config,
+    rawConfig: raw,
     readFile: (p) => readFileSync(join(root, p), 'utf8'),
     exists: (p) => existsSync(join(root, p)),
     readdir: (p = '.') => readdirSync(join(root, p)),

@@ -26,7 +26,7 @@ async function lanePack() {
 
 function tree({ gates, workflow, scripts }) {
   const dir = mkdtempSync(join(tmpdir(), 'govstruct-lane-'))
-  writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify({ schemaVersion: 1, gates }))
+  writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify(gates ? { schemaVersion: 1, gates } : { schemaVersion: 1 }))
   if (scripts) writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'x', scripts }))
   if (workflow !== undefined) {
     mkdirSync(join(dir, '.github', 'workflows'), { recursive: true })
@@ -51,8 +51,10 @@ function walk(dir, rel, ext) {
 
 async function run(dir) {
   const pack = await lanePack()
+  const rawConfig = JSON.parse(readFileSync(join(dir, 'govstruct.config.json'), 'utf8'))
   const ctx = {
-    config: JSON.parse(readFileSync(join(dir, 'govstruct.config.json'), 'utf8')),
+    config: rawConfig,
+    rawConfig,
     exists: (p) => existsSync(join(dir, p)),
     readFile: (p) => readFileSync(join(dir, p), 'utf8'),
     list: (p = '.', { ext } = {}) => walk(dir, p, ext),
@@ -98,6 +100,10 @@ test('a true gate with no lane refuses E_GATE_UNLANED', async () => {
 test('no workflows at all refuses every true gate', async () => {
   const c = await codes({ gates: { ...GATES, packstruct: true, crashtest: true } })
   assert.equal(c.filter((x) => x === 'E_GATE_UNLANED').length, 2)
+})
+
+test('a config with no gates block makes no claim', async () => {
+  assert.deepEqual(await codes({ workflow: 'jobs:\n  test:\n    steps:\n      - run: packstruct lint packs\n' }), [])
 })
 
 test('a lane running a tool the config marks false refuses E_GATE_LANE_UNDECLARED', async () => {
