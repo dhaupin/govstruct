@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-03
+
+### Changed: the suite launcher sits left of the menu trigger
+
+- The docs header and the landing header now render the apps launcher immediately LEFT of the burger/hamburger (it was immediately right). One list, one position on both surfaces.
+- No schema, verb, or roster change; the emitted apps data is unchanged.
+
 ### Changed: the launcher and the paint-scheme chooser settle into the shell
 
 The suite launcher is explicitly ordered to the right of the menu trigger (`.nav-right .apps-menu { order: 2 }`, and the docs header equivalent), so a markup shuffle cannot flip the pair. The paint-scheme chooser moves out of the header into the menu drawer on web and the sidebar on docs, under an "Appearance" heading. The roster now reads in the creadev.org/projects order (Vant, Coreforge, Monoforge, Crashtest, ...), and every surface - `apps.json`, the React launcher, the docs include, the registry, and the README table - follows the member `order` field.
