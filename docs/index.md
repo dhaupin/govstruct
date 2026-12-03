@@ -64,4 +64,4 @@ if (member) { // keywords go accent
 
 ## The suite, rendered from the manifest
 
-The apps menu on the landing site is not hand-typed: it is govstruct's own `render react` surface over its own roster, so the product is its first adopter. One manifest, one rendering per deployment shape, and a bot reads a plain anchor in the served HTML.
+The apps menu is not hand-typed: the landing header renders govstruct's own `render react` surface and this docs header includes its `render docs` surface, both over the same roster, so the product is its first adopter. One manifest, one rendering per deployment shape, and a bot reads a plain anchor in the served HTML.

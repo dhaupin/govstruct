@@ -37,7 +37,7 @@ export function doctor(target = '.', { network = false } = {}) {
   report.checks.push({ name: 'manifest-grammar', ok: loadBag.ok, detail: `${manifest.memberCount} member(s)` })
 
   // Check 2: emitted surfaces match a fresh render (the checksum gate).
-  for (const target of ['apps', 'react', 'partial', 'readme', 'registry']) {
+  for (const target of ['apps', 'react', 'partial', 'docs', 'readme', 'registry']) {
     const d = surfaceDrift(root, target)
     if (!d.present) {
       report.checks.push({ name: `surface-${target}`, ok: true, detail: 'not emitted yet (a state)' })

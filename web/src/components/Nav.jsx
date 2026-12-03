@@ -4,11 +4,13 @@ import { NAV_ITEMS } from './navItems.js'
 import site from '../site.js'
 import ThemeSwitch from './ThemeSwitch.jsx'
 import SchemeSwitch from './SchemeSwitch.jsx'
+import AppsMenu from './AppsMenu.jsx'
 
 /**
  * The app shell (vant-dashboard shape): a fixed header and ONE slide-out
  * sidebar used at every viewport. Header order on the right: GitHub icon,
- * light/dark switch, then the menu (inline links + the same burger trigger).
+ * light/dark switch, the inline links, the menu trigger, then the suite
+ * launcher (the nine-dot apps menu) immediately beside it.
  */
 
 // The GitHub icon replaces the header's GitHub text link (the footer still
@@ -70,6 +72,7 @@ export default function Nav() {
                   : <path d="M3 6h18M3 12h18M3 18h18" />}
               </svg>
             </button>
+            <AppsMenu />
           </div>
         </div>
       </nav>

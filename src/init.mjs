@@ -23,6 +23,7 @@ const CONFIG = {
   surfaces: {
     react: 'web/src/components/AppsMenu.jsx',
     partial: 'web/public/apps-menu.html',
+    docs: 'docs/_includes/apps-menu.html',
     readme: 'labs/readme-members.md',
     registry: 'registry.json',
   },

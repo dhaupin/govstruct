@@ -98,6 +98,12 @@
             display: flex; align-items: center; justify-content: center; }
         .header-btn:hover { background: var(--raised); }
         .header-btn svg { width: 18px; height: 18px; display: block; }
+        /* The suite launcher (the docs surface): the header's app switcher,
+           beside the menu trigger. The include carries its own pane CSS;
+           these rules only make it read as a header button. */
+        .header-right .apps-menu__toggle { border: none; padding: 8px; color: var(--ink); }
+        .header-right .apps-menu__toggle:hover { background: var(--raised); color: var(--accent); }
+        .header-right .apps-menu__pane { top: calc(100% + 10px); }
         .search-trigger { border: 1px solid var(--line); width: auto; padding: 6px 10px;
             gap: 8px; color: var(--ink-light); font: inherit; font-size: 12.5px; }
         .search-trigger:hover { color: var(--ink); border-color: var(--ink-soft); }
@@ -278,6 +284,7 @@
             <button class="header-btn hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
             </button>
+            {% include apps-menu.html %}
         </div>
     </header>
 
