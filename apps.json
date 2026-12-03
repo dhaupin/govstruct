@@ -3,22 +3,22 @@
   "generated": {
     "by": "govstruct",
     "surface": "apps",
-    "manifest": "sha256:4753e992e035d9d9ed3572f33f3185bad5fb8a1afdf000beab06b14bd785b877"
+    "manifest": "sha256:7104b7714dca5ba6a2b0c8126d17cc179ae82c17e4d57a53c46ce05233b560a5"
   },
   "address": {
     "schemaVersion": 1,
     "path": "registry.v1.json",
     "url": "/registry.v1.json",
-    "etag": "\"sha256:cbd61a0c0333079e7023aac6e6c202bfda69a0bd3c380a6ab964985267200ba7\"",
+    "etag": "\"sha256:825dea7dd121874f0fc9bc77dd064c6d2c96806c9d38467e92c10b6508f1fbbd\"",
     "maxAge": 300,
     "cacheControl": "public, max-age=300, must-revalidate",
-    "checksum": "sha256:4753e992e035d9d9ed3572f33f3185bad5fb8a1afdf000beab06b14bd785b877"
+    "checksum": "sha256:7104b7714dca5ba6a2b0c8126d17cc179ae82c17e4d57a53c46ce05233b560a5"
   },
   "family": {
     "name": "dhaupin",
     "title": "The dhaupin struct family"
   },
-  "memberCount": 26,
+  "memberCount": 27,
   "order": [
     "audithole",
     "creadev",
@@ -40,6 +40,7 @@
     "railyard",
     "regarded",
     "stegoframe",
+    "synmergia",
     "this",
     "threadforge",
     "tresridge",
@@ -570,6 +571,23 @@
       "section": "proprietary",
       "needs": [],
       "grants": []
+    },
+    {
+      "id": "synmergia",
+      "name": "Synmergia",
+      "role": "product",
+      "url": "https://synmergia.com",
+      "repo": "dhaupin/synmergia",
+      "npm": null,
+      "aliases": [],
+      "home": null,
+      "blurb": "The reference deployment: 55 families, 344 edges; the runtime loader, the authoring baseline and the public Codex all read the declaration. Its agents rename the existing /web before joining the shell.",
+      "icon": "synmergia",
+      "order": 27,
+      "status": "Live",
+      "section": "proprietary",
+      "needs": [],
+      "grants": []
     }
   ],
   "compliance": {
@@ -798,6 +816,12 @@
       },
       "stegoframe": {
         "id": "stegoframe",
+        "env": [],
+        "pins": [],
+        "clause": {}
+      },
+      "synmergia": {
+        "id": "synmergia",
         "env": [],
         "pins": [],
         "clause": {}
