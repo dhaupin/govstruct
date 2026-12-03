@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "The controller layer: one manifest of members, one render surface per shape, one doctor that verifies suite truth.",
   "icon": "govstruct",
-  "order": 1,
+  "order": 7,
   "status": "In Development",
   "section": "open-source",
   "needs": [

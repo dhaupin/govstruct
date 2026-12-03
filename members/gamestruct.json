@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "One semantic tree, two lanes: the same named, role-tagged nodes serve a human on a screen reader and a machine agent, with one event stream.",
   "icon": "gamestruct",
-  "order": 25,
+  "order": 9,
   "status": "Live",
   "section": "open-source",
   "needs": [],

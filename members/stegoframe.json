@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "A steganography frame for carrying payloads inside images.",
   "icon": "stegoframe",
-  "order": 14,
+  "order": 13,
   "status": "Live",
   "section": "open-source",
   "needs": [],

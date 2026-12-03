@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "The agent OS that remembers its own work: a git-backed brain served over MCP, governed like any member.",
   "icon": "vant",
-  "order": 12,
+  "order": 1,
   "status": "Live",
   "section": "open-source",
   "needs": [],

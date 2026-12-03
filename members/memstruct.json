@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "The memory interchange: one record format and one merge contract, so any two memory systems exchange memory without a rewrite.",
   "icon": "memstruct",
-  "order": 24,
+  "order": 8,
   "status": "Live",
   "section": "open-source",
   "needs": [],

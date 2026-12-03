@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "Audit over what actually shipped: baked HTML, links, i18n, and feeds, plus the family voice module.",
   "icon": "poststruct",
-  "order": 5,
+  "order": 6,
   "status": "Live",
   "section": "open-source",
   "needs": [

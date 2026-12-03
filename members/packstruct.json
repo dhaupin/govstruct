@@ -9,7 +9,7 @@
   "home": null,
   "blurb": "The shared /packs spec and its zero-dependency lint CLI; one manifest, entry, and lifecycle contract.",
   "icon": "packstruct",
-  "order": 2,
+  "order": 19,
   "status": "Live",
   "section": "open-source",
   "needs": [],
