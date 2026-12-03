@@ -89,3 +89,24 @@ test('a boolean gate for a future tool loads', () => {
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('a malformed family.github refuses E_CONFIG_INVALID', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govstruct-cfg-'))
+  try {
+    writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify({ schemaVersion: 1, family: { github: 'not an org' } }))
+    assert.throws(() => loadConfig(dir), (e) => e.code === 'E_CONFIG_INVALID' && /family\.github/.test(e.message))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('a family.github org loads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govstruct-cfg-'))
+  try {
+    writeFileSync(join(dir, 'govstruct.config.json'), JSON.stringify({ schemaVersion: 1, family: { github: 'acme-labs' } }))
+    const { config } = loadConfig(dir)
+    assert.equal(config.family.github, 'acme-labs')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

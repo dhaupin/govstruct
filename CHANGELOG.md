@@ -18,6 +18,8 @@ govstruct's own tree is now honest by the pack's reading: `test.yml` runs `npm r
 
 ### Changed (2026-12-02)
 
+- **The shipped tool is agnostic by default (`family.github`, no pin default).** Two family-shaped defaults leaked into `src/`: `names --network` always probed `github.com/dhaupin/<id>`, and the fleet meter measured an unnamed companion pin against `packstruct`. The org is now a family fact (`family.github`, validated as a GitHub org name; unset means the GitHub leg is a named skip), and an unnamed companion pin is left unmeasured (`known: false`) rather than guessed. `govstruct init` writes `family.github: null`, so a stranger never probes a fake org.
+
 - **A gate flag must be a boolean (`E_CONFIG_INVALID`).** `gates: { "packstruct": "true" }` used to load and then quietly disable both the gate and the lane check, because a string is neither `true` nor `false`. The loader now refuses a non-boolean gate (and a non-object `gates` block) by name, so a malformed flag cannot silently drop a control. Unknown boolean keys stay allowed, so a future tool's gate needs no loader change. An expression `working-directory` now falls back to the root `package.json` scripts rather than missing the lane.
 
 - **`check` over zero packs is now a refusal (`E_NO_PACKS`), and `init` scaffolds the shape packs.** A freshly scaffolded family used to print `0 pack(s)` and exit 0 - the green stub the family law names. `runChecks` refuses when no check-profile pack loads, and `govstruct init` copies `floor-shapes`, `env-shapes`, `pin-shapes`, and `version-shapes` into `packs/public/`, so a stranger's first `check` runs four packs and five checks. A tree that relied on `check` with no packs must scaffold them; the refusal is the point.

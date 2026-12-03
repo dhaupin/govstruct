@@ -16,7 +16,7 @@ const SHAPE_PACKS = ['floor-shapes', 'env-shapes', 'pin-shapes', 'version-shapes
 
 const CONFIG = {
   schemaVersion: 1,
-  family: { name: 'my-family', title: 'My family of repos' },
+  family: { name: 'my-family', title: 'My family of repos', github: null },
   members: { dir: 'members' },
   compliance: { dir: 'compliance' },
   manifest: { out: 'apps.json' },

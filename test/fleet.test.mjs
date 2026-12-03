@@ -5,6 +5,8 @@
 // against the truth the manifest declares, and names every drift.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { fleetMeter, readRepoFacts } from '../src/fleet.mjs'
@@ -59,4 +61,21 @@ test('floor comparison ignores trailing zero components (>=20 == >=20.0.0)', () 
 test('impact: readRepoFacts on a missing root is present:false', () => {
   assert.equal(readRepoFacts('/no/such/dir').present, false)
   assert.equal(readRepoFacts(null).present, false)
+})
+
+test('a companion pin with no name is not measured against a family default', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'govstruct-fleet-'))
+  try {
+    cpSync(FLEET, dir, { recursive: true })
+    const path = join(dir, 'compliance', 'beta.json')
+    const comp = JSON.parse(readFileSync(path, 'utf8'))
+    delete comp.pins[0].name
+    writeFileSync(path, JSON.stringify(comp))
+    const r = fleetMeter(dir, { roots: { alpha: join(REPOS, 'alpha'), beta: join(REPOS, 'beta') } })
+    assert.ok(!codes(r).includes('E_FLEET_PIN_STYLE_DRIFT'), JSON.stringify(codes(r)))
+    const beta = r.report.rows.find((x) => x.id === 'beta')
+    assert.equal(beta.surfaces.pin.known, false)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

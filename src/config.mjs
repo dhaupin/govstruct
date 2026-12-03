@@ -68,6 +68,11 @@ export function loadConfig(target = '.') {
   // false, so it would silently drop both the gate and the lane check.
   // Unknown boolean keys stay allowed: a future tool's gate needs no loader
   // change.
+  if (raw.family?.github !== undefined && raw.family.github !== null) {
+    if (typeof raw.family.github !== 'string' || !/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(raw.family.github)) {
+      throw new Refusal('E_CONFIG_INVALID', `family.github must be a GitHub org name (got ${JSON.stringify(raw.family.github)})`)
+    }
+  }
   if (raw.gates !== undefined && raw.gates !== null) {
     if (typeof raw.gates !== 'object' || Array.isArray(raw.gates)) {
       throw new Refusal('E_CONFIG_INVALID', `gates must be an object of boolean flags (got ${JSON.stringify(raw.gates)})`)
