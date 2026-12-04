@@ -4,7 +4,7 @@
   "verb": "family.sync",
   "source": "family/",
   "algorithm": "sha256 over govstruct.config.json, then a NUL byte and the bytes of each sorted members/*.json and compliance/*.json",
-  "checksum": "sha256:871b30c0ac4c1274712dc4f32a42d98fe3d38743d37ba76c9082cff972c1dd5c",
-  "members": 27,
-  "compliance": 27
+  "checksum": "sha256:111cabb3997f5107cf8a9c5be4b8abd3f0d39bb5764dfa56ecff6ff10c26cd9e",
+  "members": 28,
+  "compliance": 28
 }

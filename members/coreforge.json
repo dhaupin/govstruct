@@ -25,5 +25,5 @@
     }
   ],
   "grants": [],
-  "note": "the rename is closed; the npm name coreforge is published. 1.1.0 is the family-prep cut: the 20-app family suite, the consistent footer, the docs-only shell, and the stamp receipt."
+  "note": "the rename is closed; the npm name coreforge is published. 1.1.0 is the family-prep cut; 1.1.1 scopes the npm tarball to the tool and the whitebox templates."
 }
