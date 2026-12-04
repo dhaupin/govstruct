@@ -1,0 +1,18 @@
+{
+  "id": "dhaupin-github-io",
+  "name": "Creadev docs",
+  "role": "product",
+  "url": "https://docs.creadev.org",
+  "repo": "dhaupin/dhaupin.github.io",
+  "npm": null,
+  "aliases": [],
+  "home": null,
+  "blurb": "The front door to the Creadev docs system: a lander, a projects index, and one search across the struct family.",
+  "icon": "creadev",
+  "order": 0,
+  "status": "Live",
+  "section": "open-source",
+  "needs": [],
+  "grants": [],
+  "note": "the docs hub and the dhaupin portfolio in one tree; the docs lander for every family docs site."
+}

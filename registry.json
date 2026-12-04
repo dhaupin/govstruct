@@ -3,27 +3,28 @@
   "generated": {
     "by": "govstruct",
     "surface": "registry",
-    "manifest": "sha256:aa7c27f737c90fb0799ddde8da440af9deaa10232773b86bedce5fe440f26e9d"
+    "manifest": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
   },
   "address": {
     "schemaVersion": 1,
     "path": "registry.v1.json",
     "url": "/registry.v1.json",
-    "etag": "\"sha256:5405c14933c4d610ef17220aa311533b54f81a79e6cde8a8774808cd8b3fd11b\"",
+    "etag": "\"sha256:94bb2ec933b7b42716642f6bc23cc8a839accdcb1d7e2f64a6b08513e9a84cf7\"",
     "maxAge": 300,
     "cacheControl": "public, max-age=300, must-revalidate",
-    "checksum": "sha256:aa7c27f737c90fb0799ddde8da440af9deaa10232773b86bedce5fe440f26e9d"
+    "checksum": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
   },
   "family": {
     "name": "dhaupin",
     "title": "The dhaupin struct family"
   },
-  "memberCount": 27,
+  "memberCount": 28,
   "order": [
     "audithole",
     "creadev",
     "creadev-qos",
     "creadev-security",
+    "dhaupin-github-io",
     "freestruct",
     "gamestruct",
     "gistory",
@@ -66,6 +67,11 @@
     },
     {
       "id": "creadev-security",
+      "needs": [],
+      "neededBy": []
+    },
+    {
+      "id": "dhaupin-github-io",
       "needs": [],
       "neededBy": []
     },
@@ -209,6 +215,15 @@
     }
   ],
   "members": [
+    {
+      "id": "dhaupin-github-io",
+      "name": "Creadev docs",
+      "role": "product",
+      "url": "https://docs.creadev.org",
+      "blurb": "The front door to the Creadev docs system: a lander, a projects index, and one search across the struct family.",
+      "status": "Live",
+      "repo": "dhaupin/dhaupin.github.io"
+    },
     {
       "id": "vant",
       "name": "Vant",
@@ -471,7 +486,7 @@
     }
   ],
   "byRole": {
-    "product": 15,
+    "product": 16,
     "forge": 2,
     "arm": 6,
     "factory": 1,
@@ -479,7 +494,7 @@
     "composer": 1
   },
   "byStatus": {
-    "Live": 23,
+    "Live": 24,
     "Backburner": 2,
     "Beta": 1,
     "In Development": 1

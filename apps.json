@@ -3,27 +3,28 @@
   "generated": {
     "by": "govstruct",
     "surface": "apps",
-    "manifest": "sha256:aa7c27f737c90fb0799ddde8da440af9deaa10232773b86bedce5fe440f26e9d"
+    "manifest": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
   },
   "address": {
     "schemaVersion": 1,
     "path": "registry.v1.json",
     "url": "/registry.v1.json",
-    "etag": "\"sha256:5405c14933c4d610ef17220aa311533b54f81a79e6cde8a8774808cd8b3fd11b\"",
+    "etag": "\"sha256:94bb2ec933b7b42716642f6bc23cc8a839accdcb1d7e2f64a6b08513e9a84cf7\"",
     "maxAge": 300,
     "cacheControl": "public, max-age=300, must-revalidate",
-    "checksum": "sha256:aa7c27f737c90fb0799ddde8da440af9deaa10232773b86bedce5fe440f26e9d"
+    "checksum": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
   },
   "family": {
     "name": "dhaupin",
     "title": "The dhaupin struct family"
   },
-  "memberCount": 27,
+  "memberCount": 28,
   "order": [
     "audithole",
     "creadev",
     "creadev-qos",
     "creadev-security",
+    "dhaupin-github-io",
     "freestruct",
     "gamestruct",
     "gistory",
@@ -49,6 +50,24 @@
     "weisync"
   ],
   "members": [
+    {
+      "id": "dhaupin-github-io",
+      "name": "Creadev docs",
+      "role": "product",
+      "url": "https://docs.creadev.org",
+      "repo": "dhaupin/dhaupin.github.io",
+      "npm": null,
+      "aliases": [],
+      "home": null,
+      "blurb": "The front door to the Creadev docs system: a lander, a projects index, and one search across the struct family.",
+      "icon": "creadev",
+      "order": 0,
+      "status": "Live",
+      "section": "open-source",
+      "needs": [],
+      "grants": [],
+      "note": "the docs hub and the dhaupin portfolio in one tree; the docs lander for every family docs site."
+    },
     {
       "id": "vant",
       "name": "Vant",
@@ -93,7 +112,7 @@
         }
       ],
       "grants": [],
-      "note": "the rename is closed; the npm name coreforge is published. 1.1.0 is the family-prep cut: the 20-app family suite, the consistent footer, the docs-only shell, and the stamp receipt."
+      "note": "the rename is closed; the npm name coreforge is published. 1.1.0 is the family-prep cut; 1.1.1 scopes the npm tarball to the tool and the whitebox templates."
     },
     {
       "id": "monoforge",
@@ -647,6 +666,12 @@
       },
       "creadev": {
         "id": "creadev",
+        "env": [],
+        "pins": [],
+        "clause": {}
+      },
+      "dhaupin-github-io": {
+        "id": "dhaupin-github-io",
         "env": [],
         "pins": [],
         "clause": {}
