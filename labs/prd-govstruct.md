@@ -445,7 +445,7 @@ Where each check runs (three tiers, same pack):
 
 ## 12. How it works with the forges and the factory
 
-- **monoforge (stamps repos).** Today its doctor verifies a stamp against `FORGE-TODO` truth slots, which are prose the author must fill. govstruct makes part of that slot set **verifiable**: floor, pins, and env are read from the manifest, so a stamp is born with its conformance facts already checked. The stamp becomes the *first* compliance gate.
+- **monoforge (stamps repos).** Today its doctor verifies a stamp against `the govstruct lane` truth slots, which are prose the author must fill. govstruct makes part of that slot set **verifiable**: floor, pins, and env are read from the manifest, so a stamp is born with its conformance facts already checked. The stamp becomes the *first* compliance gate.
 - **coreforge (rigs sites).** govstruct's render surfaces are coreforge deliverables - they ship in the rig, and the rig's birth-gate gains the suite floor as a second input. A new site birthed from the rig inherits the pane and the floor check in one step.
 - **gistory (the prototype factory).** The staging-mount + ferry doctrine is already the mechanism: `*-staging/` trees ride `monoforge-ferry.yml` (sha256-gated, converge-on-HEAD) into standalone repos. govstruct rides the identical ferry - no new infrastructure.
 - **railyard (the composer).** §3.3.
@@ -759,7 +759,7 @@ monoforge's verb set is already the mechanism:
 | monoforge verb | what it does |
 |---|---|
 | `monoforge new <dir>` | stamps template blocks + fills tokens (never the truth) |
-| `monoforge doctor <dir>` | the truth battery - refuses `FORGE-TODO`, broken gates, dash law |
+| `monoforge doctor <dir>` | the truth battery - refuses `the govstruct lane`, broken gates, dash law |
 | `monoforge lock <dir>` | doctor must pass, then archive + checksum |
 | `monoforge cut <family>` | release cuts from a living lib |
 
@@ -787,7 +787,7 @@ The three pieces, each riding a seam that already exists:
 
 An agent minting a repo must not be able to lie about it. So the flow is:
 
-1. **Mint** - railyard runs `monoforge new`; the tree is born with `FORGE-TODO` slots, which are **failures, not warnings** (monoforge's law).
+1. **Mint** - railyard runs `monoforge new`; the tree is born with `the govstruct lane` slots, which are **failures, not warnings** (monoforge's law).
 2. **Doctor** - `monoforge doctor` refuses while any slot is unfilled. An agent cannot stamp a placeholder.
 3. **Register** - on green, railyard writes the mount entry and govstruct's manifest gains the member row.
 4. **Verify** - `govstruct doctor --suite` re-checks the new member like any other. **A stamp the suite refuses is not a member**, however green monoforge called it - two independent gates, the same "one truth per concern" law.
