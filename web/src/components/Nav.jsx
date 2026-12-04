@@ -9,7 +9,7 @@ import AppsMenu from './AppsMenu.jsx'
 /**
  * The app shell (vant-dashboard shape): a fixed header and ONE slide-out
  * sidebar used at every viewport. Header order on the right: GitHub icon,
- * light/dark switch, the inline links, the suite launcher, then the menu
+ * light/dark switch, the inline links, the suite launcher, then the burger
  * trigger. The launcher sits immediately LEFT of the burger; the paint-scheme
  * chooser rides the menu drawer, not the header.
  */
