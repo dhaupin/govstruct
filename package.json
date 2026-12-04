@@ -34,7 +34,11 @@
     "check:rig": "node scripts/check-birth-gate.cjs && node scripts/check-brand-census.mjs && node scripts/check-theme-parity.cjs && coreforge sync --check",
     "build:web": "npm run build --prefix web",
     "lint:prestruct-pins": "node scripts/check-prestruct-pins.cjs",
-    "check:family": "node scripts/check-family-generated.cjs"
+    "check:family": "node scripts/check-family-generated.cjs",
+    "build": "npm run build --prefix web",
+    "docs": "cd docs && bundle exec jekyll build",
+    "update": "coreforge update",
+    "update:check": "coreforge update --check"
   },
   "engines": {
     "node": ">=20"
@@ -43,7 +47,7 @@
     "crashtest": "1.4.0",
     "js-yaml": "^5.5.0",
     "packstruct": "1.1.4",
-    "coreforge": "^1.1.1"
+    "coreforge": "1.1.2"
   },
   "keywords": [
     "governance",
