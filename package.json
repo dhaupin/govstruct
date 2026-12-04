@@ -31,7 +31,7 @@
     "sync": "coreforge sync",
     "sync:check": "coreforge sync --check",
     "lint:docs": "node scripts/check-docs-frontmatter.cjs && node scripts/check-docs-links.cjs && node scripts/check-docs-style.cjs && node scripts/check-fiction-signatures.cjs && node scripts/check-jekyll-filters.cjs && node scripts/check-theme-parity.cjs",
-    "check:rig": "node scripts/check-birth-gate.cjs && node scripts/check-brand-census.mjs && node scripts/check-theme-parity.cjs && node scripts/sync.mjs --check",
+    "check:rig": "node scripts/check-birth-gate.cjs && node scripts/check-brand-census.mjs && node scripts/check-theme-parity.cjs && coreforge sync --check",
     "build:web": "npm run build --prefix web",
     "lint:prestruct-pins": "node scripts/check-prestruct-pins.cjs",
     "check:family": "node scripts/check-family-generated.cjs"
