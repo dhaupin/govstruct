@@ -1,5 +1,5 @@
 {
-  "coreforge": "1.1.3",
+  "coreforge": "1.1.4",
   "files": {
     ".github/dependabot.yml": "ac56807565d842352b9734fc4f694274e49f26be98fec3e5a6c78eed35ebee1c",
     ".github/workflows/docs-deploy.yml": "a6b7ddc7a8b7faeef14e25689499b46f22533f0b0d9183b9521b9d9a11964d36",
@@ -21,7 +21,7 @@
     "docs/icon.svg": "9826d31535b91cff2f825263e5136b748a63960dc65d7138ced5329aba0a1e3a",
     "docs/index.md": "f00e363412241a3b169bf767cac06e0fa1de3d30fb4e02e5be37727b6a5e1d60",
     "labs/TASKS.md": "befda74130fcaf644ab00eda8bf079d7e5077662e7b4f54a03ad5d861df881ab",
-    "package.json": "1af7b6799718ca6bf8c9b16ee4b44fa8c478173fa638516156af9c84fb9fb1a6",
+    "package.json": "5f2d73f89dcb9e82b84d91d4d10a0200733a4a548d72739b727b17bf42e9c93b",
     "packs/README.md": "57feaa9cabceefc9a4087772334a0eae510dac2b69ff95e967b75d988c5cb117",
     "packs/public/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "site.config.js": "53888de86e9144f677a75b61af6dc5fe5ad190ee3f651a07c0018c74a0b83ca5",
