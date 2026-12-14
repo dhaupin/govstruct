@@ -1,0 +1,13 @@
+{
+  "id": "mycelium",
+  "floors": {
+    "consumer": ">=20",
+    "battery": ">=20"
+  },
+  "version": {
+    "repo": "0.3.0"
+  },
+  "env": [],
+  "pins": [],
+  "clause": {}
+}

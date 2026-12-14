@@ -2,5 +2,10 @@
   "id": "dhaupin-github-io",
   "env": [],
   "pins": [],
-  "clause": {}
+  "clause": {},
+  "version": {},
+  "floors": {
+    "consumer": ">=20",
+    "battery": ">=20"
+  }
 }

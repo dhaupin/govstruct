@@ -1,9 +1,13 @@
 {
   "id": "monoforge",
   "version": {
-    "repo": "1.0.0"
+    "repo": "1.2.1"
   },
   "env": [],
   "pins": [],
-  "clause": {}
+  "clause": {},
+  "floors": {
+    "consumer": ">=20",
+    "battery": ">=20"
+  }
 }

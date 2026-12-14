@@ -2,5 +2,12 @@
   "id": "stegoframe",
   "env": [],
   "pins": [],
-  "clause": {}
+  "clause": {},
+  "version": {
+    "repo": "1.0.0"
+  },
+  "floors": {
+    "consumer": ">=18.0.0",
+    "battery": ">=18.0.0"
+  }
 }
