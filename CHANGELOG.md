@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed: the shell is coreforge 1.7.0, and its CLI reference moved to `shell-cli/`
+
+- `coreforge update` took 1.6.0 -> 1.7.0. The shell's CLI reference no longer claims `cli/` - that path belongs to the site's own page - so it ships at `docs/shell-cli.md` (`shell-cli/`). This tree had never edited the shell's copy, and the update moved it (`moved: docs/cli.md -> docs/shell-cli.md`).
+- `docs/theme.md` took the shell's new wording; the site-side difference was a stale `version:` line, now this package's version.
+- Receipts: `npm run check` green - battery, docs, family generated surfaces, `sync:check`.
+
 ### Changed: the shell is coreforge 1.5.1, and the React surface defers its CSS
 
 - `coreforge update` took 1.1.6 -> 1.5.1 in one pass: the current docs shell, the resolved theme pack, `docs/assets/site.css` as the site's own seam, `docs/theme.md`, and the shell's CLI reference.
