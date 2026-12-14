@@ -48,7 +48,7 @@
     "coreforge": "1.5.1",
     "crashtest": "1.4.0",
     "js-yaml": "^5.5.0",
-    "packstruct": "1.1.4"
+    "packstruct": "1.1.5"
   },
   "keywords": [
     "governance",
