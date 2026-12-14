@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed: the shell is coreforge 1.5.1, and the React surface defers its CSS
+
+- `coreforge update` took 1.1.6 -> 1.5.1 in one pass: the current docs shell, the resolved theme pack, `docs/assets/site.css` as the site's own seam, `docs/theme.md`, and the shell's CLI reference.
+- **The React surface no longer carries an inline style block.** `renderReact` emitted `PANE_CSS` inside the component, which the shell's 1.5 overlays gate refuses for good reason: a component that carries its own styling forks the theme layer the tokens live in, and `web/src/apps-menu.css` (imported by `main.jsx`) is that layer. The **static** surfaces (`partial`, `docs`) still carry `PANE_CSS` inline, because a fragment dropped into a foreign page has no host stylesheet to lean on - the self-containment argument holds there and only there.
+- The 1.5 entry points import site-owned page registries that `update` cannot seed, so `web/src/pages/routes.jsx` (this site's eight routes), `pages/layout.jsx`, `pages/shell.jsx`, `pages/nav.js`, `pages/seo.js` and `web/src/pages.css` are authored here. `site.config.js` gains `profile`, `mount`, `layout`, `build`, `performance` and `theme.pack`.
+- **The generated surfaces win their conflict.** `web/src/components/AppsMenu.jsx` and `docs/_includes/apps-menu.html` are govstruct's own dogfood output, so the site's copy stays over the shell's. That is a collision worth knowing about: the renderer writes to paths the shell also owns, so every shell update reports them as conflicts. Tracked as a follow-up.
+- Receipts: census `forked` -> `template`, `doctor` 23 gates 0 fails, `npm run build` PASS, battery 331/331.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added: Synmergia joins the roster

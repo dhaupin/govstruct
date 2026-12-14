@@ -132,7 +132,6 @@ export default function AppsMenu() {
   }, [open])
   return (
     <div className="apps-menu" ref={ref}>
-      <style>{STYLE}</style>
       <button
         type="button"
         className="apps-menu__toggle"
@@ -151,10 +150,11 @@ ${items}
     </div>
   )
 }
-// PRD 5: the pane carries its own styling, so the emitted bytes are
-// self-contained (no host CSS needed) and every color rides the tokens.
-// S5 (G8): the :focus-visible rule is the pane's keyboard-usable floor.
-const STYLE = \`${PANE_CSS}\`
+// The pane's styling is the stylesheet's job, not the component's: the shell
+// ships web/src/apps-menu.css (imported by main.jsx) and an inline style
+// element here would fork the theme layer the tokens live in. The STATIC surfaces below
+// still carry PANE_CSS inline, because a fragment that drops into a foreign
+// page has no host stylesheet to lean on.
 `
 }
 
