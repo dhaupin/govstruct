@@ -4,6 +4,8 @@
 
 The crosslink mesh - the apps menu, the README tables, the status registry - stops being hand-typed N times and becomes governed data with teeth. The apps menu is payload #1, not the product: governance over how members link, state, and pin themselves is the product.
 
+Site: <https://govstruct.creadev.org>. Docs: <https://docs.creadev.org/govstruct>. Built by [Creadev.org](https://creadev.org).
+
 - **Zero dependencies.** Node ESM, exit codes 0/1/2.
 - **General and clean.** Nothing here knows your project's name. The repo is a tool: no Creadev data in `src/`, `README.md`, or the config schema - the reference deployment lives in a composer, not here.
 - **Refusing, not warning.** A doctor that warns into green is politeness theater; govstruct refuses nameably at author time.
