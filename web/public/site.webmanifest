@@ -1,7 +1,7 @@
 {
   "name": "govstruct",
   "short_name": "govstruct",
-  "description": "The controller layer for a family of repos: one manifest of members, one render surface per deployment shape, one doctor verb that verifies every adopter serves the same truth.",
+  "description": "The controller layer for a family of repos: one manifest of members, one render surface per shape, one doctor verb that proves every adopter serves the same truth.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#edf3f2",
