@@ -1,9 +1,13 @@
 {
   "id": "railyard",
   "version": {
-    "repo": "0.9.0"
+    "repo": "0.13.0"
   },
   "env": [],
   "pins": [],
-  "clause": {}
+  "clause": {},
+  "floors": {
+    "consumer": ">=20",
+    "battery": ">=20"
+  }
 }

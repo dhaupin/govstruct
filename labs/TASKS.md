@@ -2,7 +2,6 @@
 
 **2026-11-03 - the npm parity gate earned its teeth.** The family law is "a new law ships with a test", but this gate had stopped biting: it passed if any one of several surfaces carried the npm link, so a deleted footer link went unnoticed (measured: docs layout link removed, old gate 3 pass / 0 fail). Rewritten as a predicate over an explicit REQUIRED surface list, resolving the literal URL, {{ site.npm_url }} and {{ site.title }} against docs/_config.yml, with two mutation tests proving a stripped surface and a wrong-package link are both refused. Verified both ways: clean tree green, deleted link red (2 fail). govstruct's docs header renders `{{ site.npm_url }}`, so the gate resolves that var out of docs/_config.yml instead of matching a literal.
 
-
 > Rolling log. Companion to [`labs/prd-govstruct.md`](./prd-govstruct.md) (the
 > product contract). Newest session at top. Struck items are done.
 
@@ -89,12 +88,9 @@ The family carried four docs topologies - freestruct's `docs-lane.yml`, coreforg
 - **Receipts:** the caller parses; `uses:` resolves to the lane at the pinned SHA; no local `docs-build.yml` remains.
 - **No version bump**; a workflow consolidation, not a released surface.
 
-
 - **The pin guard now scans `action.yml` (2026-11-04 sweep).** The family pin guard (`scripts/check-action-pins.cjs`) scanned only `.github/workflows/`, so a floating `uses:` in a repo-root composite Action manifest went unseen. crashtest's `action.yml` (the gate other repos add) carried `actions/setup-node@v6` and `actions/upload-artifact@v6` plus a duplicated `default:` key; both are now pinned and the key is gone. The guard scans the manifest alongside the workflows, and its battery proves the new leg bites. Sweep finding; no version bump.
 
-
 - **The docs lane went red on `main` - the config shape, not the links (2026-11-04 sweep).** govstruct and coreforge were the ONLY two repos whose generated `docs/freestruct.config.yml` baked the deploy path into `site.url` and omitted `basePath`; every other repo is origin-only + `basePath`. freestruct joins `site.url + basePath + slug` (engine/urls.js), so with no `basePath` the strict link checker resolved root-absolute `/govstruct/...` hrefs against the tree root and reported them missing: 75 false-positive broken links, build failed. Fix is one-source: `scripts/sync.mjs` emits `site.url = docs.host`, `basePath = docs.baseurl`, `linkCheck: true`; the generated file follows. Receipts: `npm test` 266/266, `npm run check` green. No version bump.
-
 
 - **The adopter sweep reaches govstruct: #48 / #49 / #35 (2026-11-10 session).** Propagates the coreforge adopter-sweep fixes (dhaupin/coreforge#52) to this repo.
 
@@ -166,7 +162,6 @@ Owner ask: close the membership gap found in the interop pass - `memstruct` and 
 - **Historical prose left as-is.** The `23 members` mentions in `labs/prd-govstruct.md` and `labs/TASKS.md` are dated receipts of the state at authoring; rewriting them would falsify the log.
 - **No version bump.**
 
-
 ### 2026-11-12 - session: the Dependabot flow lands (railyard#31)
 
 - **Change.** Added `.github/dependabot.yml` (weekly Monday, grouped minor/patch, majors alone, plus the `github-actions` ecosystem). npm directories `/`, `/web`.
@@ -193,7 +188,6 @@ Unblocked by prestruct 1.5.0 (it widened its peer ceilings `react`/`react-dom` `
 - **web/vite.config.js.** `manualChunks` is a FUNCTION (the object form vite <=7 accepted is rejected by rolldown); `minify: 'esbuild'` dropped (esbuild unbundled, oxc default).
 - **Proof.** The site bakes 8/8 pages, audit 0 failures, on the new matrix; the repo's own battery + `check` stay green.
 - **No version bump** (the repo's own landing site, not the shipped surface; the crashtest `deps: web toolchain` precedent).
-
 
 ---
 
@@ -228,3 +222,11 @@ Every family project publishes to npm; the project's own surfaces did not always
 - The launcher is explicitly ordered to the right of the menu trigger on web and docs; the paint-scheme chooser moved into the menu drawer (web) and sidebar (docs) under "Appearance".
 - The roster order now mirrors creadev.org/projects; every surface sorts by the member `order` field.
 - Regression: `test/shell-layout.test.mjs` pins the launcher-after-trigger and scheme-in-drawer arrangement.
+
+## 2026-12-05 - the roster grew to 29 and three remembered counts said 28
+
+`railyard family sync --dir /workspace/family/govstruct --confirm` materialized the pack into this frame: sixteen compliance records moved to the versions their trees actually ship (railyard's `refresh-compliance.cjs` read them from `package.json`, and the fleet meter went from sixteen refusals to `ok no drift` across sixteen readable members), and the roster went from 28 members to 29.
+
+The 29 reddened `test/cli.test.mjs` (twice) and `test/registry.test.mjs` once, because each asserted the literal 28. That is the hand-copied count the family's census law exists to remove, so the fix is not 29 in three places: each test counts `members/*.json` and asserts the CLI agrees with the records. The battery now reds when the CLI miscounts the manifest, and stays quiet when the family simply gains a member - which is the event that should not require a code change.
+
+`npm test`: 331 pass, 0 fail.

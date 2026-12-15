@@ -3,22 +3,22 @@
   "generated": {
     "by": "govstruct",
     "surface": "apps",
-    "manifest": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
+    "manifest": "sha256:b738286f50fd978901209dc9474167571990976bed233e90eda89e3d567ee88f"
   },
   "address": {
     "schemaVersion": 1,
     "path": "registry.v1.json",
     "url": "/registry.v1.json",
-    "etag": "\"sha256:94bb2ec933b7b42716642f6bc23cc8a839accdcb1d7e2f64a6b08513e9a84cf7\"",
+    "etag": "\"sha256:710df3f9cdf0e824e281390dd38a2c46f8ca5f406e7a044faa661a36fce5d6cd\"",
     "maxAge": 300,
     "cacheControl": "public, max-age=300, must-revalidate",
-    "checksum": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
+    "checksum": "sha256:b738286f50fd978901209dc9474167571990976bed233e90eda89e3d567ee88f"
   },
   "family": {
     "name": "dhaupin",
     "title": "The dhaupin struct family"
   },
-  "memberCount": 28,
+  "memberCount": 29,
   "order": [
     "audithole",
     "creadev",
@@ -38,6 +38,7 @@
     "poststruct",
     "prestruct",
     "coreforge",
+    "mycelium",
     "railyard",
     "regarded",
     "stegoframe",
@@ -192,7 +193,7 @@
       "npm": "poststruct",
       "aliases": [],
       "home": null,
-      "blurb": "Audit over what actually shipped: baked HTML, links, i18n, and feeds, plus the family voice module.",
+      "blurb": "Audit over what shipped: baked HTML, links, i18n, and feeds, plus the family voice module.",
       "icon": "poststruct",
       "order": 6,
       "status": "Live",
@@ -280,7 +281,7 @@
       "npm": "prestruct",
       "aliases": [],
       "home": null,
-      "blurb": "Build-time prerendering and structured-data injection: one index.html per route, one sitemap.",
+      "blurb": "Build-time prerendering and structured-data injection: one baked page per route, one sitemap.",
       "icon": "prestruct",
       "order": 10,
       "status": "Live",
@@ -348,7 +349,7 @@
       "npm": null,
       "aliases": [],
       "home": null,
-      "blurb": "A hole to drop an audit through: inspect what a build actually shipped.",
+      "blurb": "A hole to drop an audit through: inspect what a build shipped.",
       "icon": "audithole",
       "order": 14,
       "status": "Live",
@@ -551,12 +552,6 @@
         }
       ],
       "grants": [],
-      "pending": {
-        "resources": [
-          "npm"
-        ],
-        "note": "the landing (tresridge.creadev.org on Cloudflare Pages) is live; the npm name is declared but not yet published - git at a pinned tag is the interim transport for consumers"
-      },
       "clause": {
         "9001-8.5.1": "tresridge lint: the edge grammar, enforced over a host's own tree",
         "27001-A.8.28": "tresridge lint: a refusal names its code, its record, and its pack"
@@ -595,6 +590,32 @@
       "section": "proprietary",
       "needs": [],
       "grants": []
+    },
+    {
+      "id": "mycelium",
+      "name": "Mycelium",
+      "role": "product",
+      "url": "https://mycelium.creadev.org",
+      "repo": "dhaupin/mycelium",
+      "npm": "mycelium-db",
+      "aliases": [],
+      "home": null,
+      "blurb": "Compact, portable vector storage on D4/E8 lattices: fixed-width codes, local-first KV, portable snapshots, and Python/Node/browser parity. Stamped from the shell, and published to npm, PyPI, and crates.io.",
+      "icon": "mycelium",
+      "order": 28,
+      "status": "Beta",
+      "section": "open-source",
+      "needs": [
+        {
+          "id": "coreforge",
+          "floor": ">=1"
+        },
+        {
+          "id": "packstruct",
+          "floor": ">=1"
+        }
+      ],
+      "grants": []
     }
   ],
   "compliance": {
@@ -616,7 +637,7 @@
           "battery": ">=18"
         },
         "version": {
-          "repo": "0.9.0"
+          "repo": "1.7.0"
         },
         "env": [],
         "pins": [],
@@ -646,7 +667,7 @@
           "battery": ">=18.17"
         },
         "version": {
-          "repo": "1.3.0"
+          "repo": "1.4.0"
         },
         "env": [],
         "pins": [],
@@ -674,7 +695,12 @@
         "id": "dhaupin-github-io",
         "env": [],
         "pins": [],
-        "clause": {}
+        "clause": {},
+        "version": {},
+        "floors": {
+          "consumer": ">=20",
+          "battery": ">=20"
+        }
       },
       "eyestruct": {
         "id": "eyestruct",
@@ -683,7 +709,7 @@
           "battery": ">=18"
         },
         "version": {
-          "repo": "1.1.0"
+          "repo": "1.5.0"
         },
         "env": [],
         "pins": [],
@@ -696,7 +722,7 @@
           "battery": ">=20"
         },
         "version": {
-          "repo": "1.2.0"
+          "repo": "1.6.0"
         },
         "env": [],
         "pins": [],
@@ -709,7 +735,7 @@
           "battery": ">=18"
         },
         "version": {
-          "repo": "1.2.1"
+          "repo": "1.7.1"
         },
         "env": [],
         "pins": [],
@@ -722,7 +748,7 @@
           "battery": ">=18"
         },
         "version": {
-          "repo": "1.0.0"
+          "repo": "1.1.1"
         },
         "env": [],
         "pins": [],
@@ -735,7 +761,7 @@
           "battery": ">=20"
         },
         "version": {
-          "repo": "1.1.0"
+          "repo": "1.2.0"
         },
         "env": [],
         "pins": [],
@@ -748,7 +774,7 @@
           "battery": ">=22"
         },
         "version": {
-          "repo": "0.9.0"
+          "repo": "1.0.0"
         },
         "env": [],
         "pins": [],
@@ -767,7 +793,24 @@
       "monoforge": {
         "id": "monoforge",
         "version": {
-          "repo": "1.0.0"
+          "repo": "1.2.1"
+        },
+        "env": [],
+        "pins": [],
+        "clause": {},
+        "floors": {
+          "consumer": ">=20",
+          "battery": ">=20"
+        }
+      },
+      "mycelium": {
+        "id": "mycelium",
+        "floors": {
+          "consumer": ">=20",
+          "battery": ">=20"
+        },
+        "version": {
+          "repo": "0.3.0"
         },
         "env": [],
         "pins": [],
@@ -780,7 +823,7 @@
           "battery": ">=20"
         },
         "version": {
-          "repo": "1.1.0"
+          "repo": "1.1.5"
         },
         "env": [],
         "pins": [],
@@ -793,7 +836,7 @@
           "battery": ">=20"
         },
         "version": {
-          "repo": "1.0.0"
+          "repo": "1.6.0"
         },
         "env": [],
         "pins": [],
@@ -802,11 +845,11 @@
       "prestruct": {
         "id": "prestruct",
         "floors": {
-          "consumer": ">=20",
-          "battery": ">=20"
+          "consumer": ">=20.19",
+          "battery": ">=20.19"
         },
         "version": {
-          "repo": "1.2.0"
+          "repo": "1.7.0"
         },
         "env": [],
         "pins": [],
@@ -815,11 +858,15 @@
       "railyard": {
         "id": "railyard",
         "version": {
-          "repo": "0.9.0"
+          "repo": "0.13.0"
         },
         "env": [],
         "pins": [],
-        "clause": {}
+        "clause": {},
+        "floors": {
+          "consumer": ">=20",
+          "battery": ">=20"
+        }
       },
       "regarded": {
         "id": "regarded",
@@ -831,7 +878,14 @@
         "id": "stegoframe",
         "env": [],
         "pins": [],
-        "clause": {}
+        "clause": {},
+        "version": {
+          "repo": "1.0.0"
+        },
+        "floors": {
+          "consumer": ">=18.0.0",
+          "battery": ">=18.0.0"
+        }
       },
       "synmergia": {
         "id": "synmergia",
@@ -858,7 +912,7 @@
           "battery": ">=20"
         },
         "version": {
-          "repo": "0.9.0"
+          "repo": "1.2.0"
         },
         "env": [],
         "pins": [],
@@ -867,11 +921,11 @@
       "vant": {
         "id": "vant",
         "floors": {
-          "consumer": ">=18",
-          "battery": ">=18"
+          "consumer": ">=20.19.0 <25.0.0",
+          "battery": ">=20.19.0 <25.0.0"
         },
         "version": {
-          "repo": "0.9.0"
+          "repo": "0.8.6"
         },
         "env": [],
         "pins": [],

@@ -3,22 +3,22 @@
   "generated": {
     "by": "govstruct",
     "surface": "registry",
-    "manifest": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
+    "manifest": "sha256:b738286f50fd978901209dc9474167571990976bed233e90eda89e3d567ee88f"
   },
   "address": {
     "schemaVersion": 1,
     "path": "registry.v1.json",
     "url": "/registry.v1.json",
-    "etag": "\"sha256:94bb2ec933b7b42716642f6bc23cc8a839accdcb1d7e2f64a6b08513e9a84cf7\"",
+    "etag": "\"sha256:710df3f9cdf0e824e281390dd38a2c46f8ca5f406e7a044faa661a36fce5d6cd\"",
     "maxAge": 300,
     "cacheControl": "public, max-age=300, must-revalidate",
-    "checksum": "sha256:e0c223767b93d09088db5681a514fbf235c22a4f130578d1ab0a8932426154d5"
+    "checksum": "sha256:b738286f50fd978901209dc9474167571990976bed233e90eda89e3d567ee88f"
   },
   "family": {
     "name": "dhaupin",
     "title": "The dhaupin struct family"
   },
-  "memberCount": 28,
+  "memberCount": 29,
   "order": [
     "audithole",
     "creadev",
@@ -38,6 +38,7 @@
     "poststruct",
     "prestruct",
     "coreforge",
+    "mycelium",
     "railyard",
     "regarded",
     "stegoframe",
@@ -112,6 +113,7 @@
         "crashtest",
         "eyestruct",
         "govstruct",
+        "mycelium",
         "poststruct",
         "tresridge"
       ]
@@ -158,6 +160,16 @@
       "needs": [
         "poststruct",
         "prestruct"
+      ],
+      "neededBy": [
+        "mycelium"
+      ]
+    },
+    {
+      "id": "mycelium",
+      "needs": [
+        "coreforge",
+        "packstruct"
       ],
       "neededBy": []
     },
@@ -278,7 +290,7 @@
       "name": "Poststruct",
       "role": "arm",
       "url": "https://poststruct.creadev.org",
-      "blurb": "Audit over what actually shipped: baked HTML, links, i18n, and feeds, plus the family voice module.",
+      "blurb": "Audit over what shipped: baked HTML, links, i18n, and feeds, plus the family voice module.",
       "status": "Live",
       "npm": "poststruct",
       "repo": "dhaupin/poststruct"
@@ -318,7 +330,7 @@
       "name": "Prestruct",
       "role": "product",
       "url": "https://prestruct.creadev.org",
-      "blurb": "Build-time prerendering and structured-data injection: one index.html per route, one sitemap.",
+      "blurb": "Build-time prerendering and structured-data injection: one baked page per route, one sitemap.",
       "status": "Live",
       "npm": "prestruct",
       "repo": "dhaupin/prestruct"
@@ -357,7 +369,7 @@
       "name": "Audithole",
       "role": "product",
       "url": "https://audithole.creadev.org",
-      "blurb": "A hole to drop an audit through: inspect what a build actually shipped.",
+      "blurb": "A hole to drop an audit through: inspect what a build shipped.",
       "status": "Live",
       "repo": "dhaupin/audithole"
     },
@@ -458,13 +470,7 @@
       "blurb": "The .tres relation standard: one edge grammar, one resolution contract, many hosts. Speaks packstruct v1 as both host and producer.",
       "status": "Live",
       "npm": "tresridge",
-      "repo": "dhaupin/tresridge",
-      "pending": {
-        "resources": [
-          "npm"
-        ],
-        "note": "the landing (tresridge.creadev.org on Cloudflare Pages) is live; the npm name is declared but not yet published - git at a pinned tag is the interim transport for consumers"
-      }
+      "repo": "dhaupin/tresridge"
     },
     {
       "id": "railyard",
@@ -483,10 +489,20 @@
       "blurb": "The reference deployment: 55 families, 344 edges; the runtime loader, the authoring baseline and the public Codex all read the declaration. Its agents rename the existing /web before joining the shell.",
       "status": "Live",
       "repo": "dhaupin/synmergia"
+    },
+    {
+      "id": "mycelium",
+      "name": "Mycelium",
+      "role": "product",
+      "url": "https://mycelium.creadev.org",
+      "blurb": "Compact, portable vector storage on D4/E8 lattices: fixed-width codes, local-first KV, portable snapshots, and Python/Node/browser parity. Stamped from the shell, and published to npm, PyPI, and crates.io.",
+      "status": "Beta",
+      "npm": "mycelium-db",
+      "repo": "dhaupin/mycelium"
     }
   ],
   "byRole": {
-    "product": 16,
+    "product": 17,
     "forge": 2,
     "arm": 6,
     "factory": 1,
@@ -496,7 +512,7 @@
   "byStatus": {
     "Live": 24,
     "Backburner": 2,
-    "Beta": 1,
+    "Beta": 2,
     "In Development": 1
   }
 }

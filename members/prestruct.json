@@ -7,7 +7,7 @@
   "npm": "prestruct",
   "aliases": [],
   "home": null,
-  "blurb": "Build-time prerendering and structured-data injection: one index.html per route, one sitemap.",
+  "blurb": "Build-time prerendering and structured-data injection: one baked page per route, one sitemap.",
   "icon": "prestruct",
   "order": 10,
   "status": "Live",

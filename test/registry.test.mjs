@@ -6,14 +6,16 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { readdirSync } from 'node:fs'
 import { suiteRegistry } from '../src/registry.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(HERE, '..')
+const MEMBERS = readdirSync(join(ROOT, 'members')).filter((f) => f.endsWith('.json')).length
 
 test('the roll-up carries the member count and a manifest checksum', () => {
   const r = suiteRegistry(ROOT)
-  assert.equal(r.memberCount, 28)
+  assert.equal(r.memberCount, MEMBERS)
   assert.match(r.manifest, /^sha256:[0-9a-f]{64}$/)
 })
 

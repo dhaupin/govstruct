@@ -1,11 +1,11 @@
 {
   "id": "vant",
   "floors": {
-    "consumer": ">=18",
-    "battery": ">=18"
+    "consumer": ">=20.19.0 <25.0.0",
+    "battery": ">=20.19.0 <25.0.0"
   },
   "version": {
-    "repo": "0.9.0"
+    "repo": "0.8.6"
   },
   "env": [],
   "pins": [],

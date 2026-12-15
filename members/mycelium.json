@@ -1,0 +1,26 @@
+{
+  "id": "mycelium",
+  "name": "Mycelium",
+  "role": "product",
+  "url": "https://mycelium.creadev.org",
+  "repo": "dhaupin/mycelium",
+  "npm": "mycelium-db",
+  "aliases": [],
+  "home": null,
+  "blurb": "Compact, portable vector storage on D4/E8 lattices: fixed-width codes, local-first KV, portable snapshots, and Python/Node/browser parity. Stamped from the shell, and published to npm, PyPI, and crates.io.",
+  "icon": "mycelium",
+  "order": 28,
+  "status": "Beta",
+  "section": "open-source",
+  "needs": [
+    {
+      "id": "coreforge",
+      "floor": ">=1"
+    },
+    {
+      "id": "packstruct",
+      "floor": ">=1"
+    }
+  ],
+  "grants": []
+}

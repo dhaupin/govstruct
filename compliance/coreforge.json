@@ -5,16 +5,25 @@
     "battery": ">=18"
   },
   "version": {
-    "repo": "0.9.0"
+    "repo": "1.7.0"
   },
   "env": [],
   "pins": [],
   "templates": {
     "file": "web/package.json",
     "floors": [
-      { "name": "react", "floor": ">=18" },
-      { "name": "vite", "floor": ">=5" },
-      { "name": "react-router-dom", "floor": ">=6" }
+      {
+        "name": "react",
+        "floor": ">=18"
+      },
+      {
+        "name": "vite",
+        "floor": ">=5"
+      },
+      {
+        "name": "react-router-dom",
+        "floor": ">=6"
+      }
     ]
   },
   "clause": {}

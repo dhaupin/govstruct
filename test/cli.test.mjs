@@ -6,12 +6,16 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, rmSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { init } from '../src/init.mjs'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CLI = join(HERE, '..', 'bin', 'cli.mjs')
 const ROOT = join(HERE, '..')
+// The roster's size is counted from the records, not remembered: a hand-copied
+// number here reds the battery every time the family gains a member, and the
+// count it was copying is the one the CLI is being asked to report.
+const MEMBERS = readdirSync(join(ROOT, 'members')).filter((f) => f.endsWith('.json')).length
 function run(args, cwd = ROOT) {
   return spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8' })
 }
@@ -23,7 +27,7 @@ test('lint --json emits a schema-1 report', () => {
   const parsed = JSON.parse(r.stdout)
   assert.equal(parsed.schema, 1)
   assert.equal(parsed.ok, true)
-  assert.equal(parsed.memberCount, 28)
+  assert.equal(parsed.memberCount, MEMBERS)
 })
 test('an unknown verb exits 2', () => {
   assert.equal(run(['frobnicate']).status, 2)
@@ -37,7 +41,7 @@ test('doctor --suite exits 0 on the reference roster', () => {
 test('render registry prints JSON', () => {
   const r = run(['render', 'registry'])
   assert.equal(r.status, 0)
-  assert.equal(JSON.parse(r.stdout).memberCount, 28)
+  assert.equal(JSON.parse(r.stdout).memberCount, MEMBERS)
 })
 test('lint honors a positional target: the clean fixture lints green', () => {
   assert.equal(run(['lint', 'test/fixtures/clean']).status, 0)
