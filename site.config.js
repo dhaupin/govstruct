@@ -22,7 +22,7 @@ export default {
   badge: 'beta',
   tagline: 'One manifest, one doctor, every member proven.',
   description:
-    'The controller layer for a family of repos: one manifest of members, one render surface per deployment shape, one doctor verb that verifies every adopter serves the same truth.',
+    'The controller layer for a family of repos: one manifest of members, one render surface per shape, one doctor verb that proves every adopter serves the same truth.',
   url: 'https://govstruct.creadev.org',
   docsOnly: false,
   repo: 'https://github.com/dhaupin/govstruct',
@@ -119,7 +119,7 @@ export default {
       meta: {
         title: 'govstruct - the controller layer for a family of repos',
         description:
-          'One manifest of members, one render surface per deployment shape, one doctor verb that verifies every adopter serves the same truth. Manifest frozen, refusal instant and nameable.',
+          'One manifest of members, one render surface per deployment shape, one doctor verb that proves every adopter serves the same truth, with refusals you can name.',
       },
     },
     {
@@ -129,7 +129,7 @@ export default {
       meta: {
         title: 'Packs | govstruct',
         description:
-          'The extension surface: ten SPEC v1 check-profile packs and one crashtest lane that attacks govstruct lint with a hostile member-block corpus, judged by the REFUSED / BOUNDED / PASSED / EXPLOITED verdict taxonomy.',
+          'The extension surface: ten SPEC v1 check-profile packs and a crashtest lane that attacks the lint with a hostile member-block corpus, graded by verdict.',
       },
     },
     {
@@ -169,7 +169,7 @@ export default {
       meta: {
         title: 'Family status | govstruct',
         description:
-          'The family-status@1 dialect: every struct-family member serves its committed-ledger verdicts at /status.json, generated on every web build, and reads the others with the same schema.',
+          'The family-status@1 dialect: every member serves its committed-ledger verdicts at /status.json, generated on every web build, and reads the others the same way.',
       },
     },
     {
@@ -178,7 +178,7 @@ export default {
       changefreq: 'yearly',
       meta: {
         title: 'Terms | govstruct',
-        description: 'Terms of use for the govstruct tool and this site.',
+        description: 'Terms of use for the govstruct tool and this site: what the software promises, what it refuses, and where liability stops.',
       },
     },
     {
@@ -187,7 +187,7 @@ export default {
       changefreq: 'yearly',
       meta: {
         title: 'Privacy | govstruct',
-        description: 'What this site collects: nothing hidden, no tracking states to find.',
+        description: 'What this site collects: nothing hidden, no tracking states to find, and the one log the host keeps for itself.',
       },
     },
   ],
