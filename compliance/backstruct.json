@@ -1,0 +1,13 @@
+{
+  "id": "backstruct",
+  "floors": {
+    "consumer": ">=20",
+    "battery": ">=20"
+  },
+  "version": {
+    "repo": "0.1.0"
+  },
+  "env": [],
+  "pins": [],
+  "clause": {}
+}

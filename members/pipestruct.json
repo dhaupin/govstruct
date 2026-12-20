@@ -1,0 +1,17 @@
+{
+  "id": "pipestruct",
+  "name": "Pipestruct",
+  "role": "product",
+  "url": "https://pipestruct.creadev.org",
+  "repo": "dhaupin/pipestruct",
+  "npm": null,
+  "aliases": [],
+  "home": null,
+  "blurb": "The broker for extensions that need to do dangerous things safely: the frame holds the privilege, the registry grants a level, every answer is a receipt.",
+  "icon": "pipestruct",
+  "order": 31,
+  "status": "In Development",
+  "section": "open-source",
+  "needs": [],
+  "grants": []
+}

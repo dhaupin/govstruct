@@ -1,0 +1,17 @@
+{
+  "id": "site-identity",
+  "name": "Site Identity",
+  "role": "product",
+  "url": "https://site-identity.creadev.org",
+  "repo": "dhaupin/site-identity",
+  "npm": "site-identity",
+  "aliases": [],
+  "home": null,
+  "blurb": "The identity contract: one validated site config, read by the shell, the prerenderer and the docs layer.",
+  "icon": "site-identity",
+  "order": 29,
+  "status": "Live",
+  "section": "open-source",
+  "needs": [],
+  "grants": []
+}
