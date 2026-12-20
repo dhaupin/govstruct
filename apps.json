@@ -3,24 +3,25 @@
   "generated": {
     "by": "govstruct",
     "surface": "apps",
-    "manifest": "sha256:b738286f50fd978901209dc9474167571990976bed233e90eda89e3d567ee88f"
+    "manifest": "sha256:3efaa43f7e2d9a15b1030ade66799fb2e7b61743464233534913da2f9da08f09"
   },
   "address": {
     "schemaVersion": 1,
     "path": "registry.v1.json",
     "url": "/registry.v1.json",
-    "etag": "\"sha256:710df3f9cdf0e824e281390dd38a2c46f8ca5f406e7a044faa661a36fce5d6cd\"",
+    "etag": "\"sha256:e35a4f8ba4e607bb1dacfcd370f67b8fe99bfcd95020b2b88b9d6d81924f66f1\"",
     "maxAge": 300,
     "cacheControl": "public, max-age=300, must-revalidate",
-    "checksum": "sha256:b738286f50fd978901209dc9474167571990976bed233e90eda89e3d567ee88f"
+    "checksum": "sha256:3efaa43f7e2d9a15b1030ade66799fb2e7b61743464233534913da2f9da08f09"
   },
   "family": {
     "name": "dhaupin",
     "title": "The dhaupin struct family"
   },
-  "memberCount": 29,
+  "memberCount": 32,
   "order": [
     "audithole",
+    "backstruct",
     "creadev",
     "creadev-qos",
     "creadev-security",
@@ -35,12 +36,14 @@
     "crashtest",
     "eyestruct",
     "govstruct",
+    "pipestruct",
     "poststruct",
     "prestruct",
     "coreforge",
     "mycelium",
     "railyard",
     "regarded",
+    "site-identity",
     "stegoframe",
     "synmergia",
     "this",
@@ -616,6 +619,57 @@
         }
       ],
       "grants": []
+    },
+    {
+      "id": "site-identity",
+      "name": "Site Identity",
+      "role": "product",
+      "url": "https://site-identity.creadev.org",
+      "repo": "dhaupin/site-identity",
+      "npm": "site-identity",
+      "aliases": [],
+      "home": null,
+      "blurb": "The identity contract: one validated site config, read by the shell, the prerenderer and the docs layer.",
+      "icon": "site-identity",
+      "order": 29,
+      "status": "Live",
+      "section": "open-source",
+      "needs": [],
+      "grants": []
+    },
+    {
+      "id": "backstruct",
+      "name": "Backstruct",
+      "role": "product",
+      "url": "https://backstruct.creadev.org",
+      "repo": "dhaupin/backstruct",
+      "npm": null,
+      "aliases": [],
+      "home": null,
+      "blurb": "The rewind schema: one registry for aliases, renames, shims and migrations, each with a proof that still runs and a date it dies.",
+      "icon": "backstruct",
+      "order": 30,
+      "status": "In Development",
+      "section": "open-source",
+      "needs": [],
+      "grants": []
+    },
+    {
+      "id": "pipestruct",
+      "name": "Pipestruct",
+      "role": "product",
+      "url": "https://pipestruct.creadev.org",
+      "repo": "dhaupin/pipestruct",
+      "npm": null,
+      "aliases": [],
+      "home": null,
+      "blurb": "The broker for extensions that need to do dangerous things safely: the frame holds the privilege, the registry grants a level, every answer is a receipt.",
+      "icon": "pipestruct",
+      "order": 31,
+      "status": "In Development",
+      "section": "open-source",
+      "needs": [],
+      "grants": []
     }
   ],
   "compliance": {
@@ -625,6 +679,19 @@
         "floors": {
           "consumer": ">=18.0.0",
           "battery": ">=18.0.0"
+        },
+        "env": [],
+        "pins": [],
+        "clause": {}
+      },
+      "backstruct": {
+        "id": "backstruct",
+        "floors": {
+          "consumer": ">=20",
+          "battery": ">=20"
+        },
+        "version": {
+          "repo": "0.1.0"
         },
         "env": [],
         "pins": [],
@@ -829,6 +896,19 @@
         "pins": [],
         "clause": {}
       },
+      "pipestruct": {
+        "id": "pipestruct",
+        "floors": {
+          "consumer": ">=20",
+          "battery": ">=20"
+        },
+        "version": {
+          "repo": "0.4.0"
+        },
+        "env": [],
+        "pins": [],
+        "clause": {}
+      },
       "poststruct": {
         "id": "poststruct",
         "floors": {
@@ -870,6 +950,19 @@
       },
       "regarded": {
         "id": "regarded",
+        "env": [],
+        "pins": [],
+        "clause": {}
+      },
+      "site-identity": {
+        "id": "site-identity",
+        "floors": {
+          "consumer": ">=20.19",
+          "battery": ">=20.19"
+        },
+        "version": {
+          "repo": "1.0.0"
+        },
         "env": [],
         "pins": [],
         "clause": {}

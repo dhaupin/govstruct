@@ -1,0 +1,13 @@
+{
+  "id": "pipestruct",
+  "floors": {
+    "consumer": ">=20",
+    "battery": ">=20"
+  },
+  "version": {
+    "repo": "0.4.0"
+  },
+  "env": [],
+  "pins": [],
+  "clause": {}
+}

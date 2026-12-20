@@ -1,0 +1,13 @@
+{
+  "id": "site-identity",
+  "floors": {
+    "consumer": ">=20.19",
+    "battery": ">=20.19"
+  },
+  "version": {
+    "repo": "1.0.0"
+  },
+  "env": [],
+  "pins": [],
+  "clause": {}
+}

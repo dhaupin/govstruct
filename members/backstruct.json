@@ -1,0 +1,17 @@
+{
+  "id": "backstruct",
+  "name": "Backstruct",
+  "role": "product",
+  "url": "https://backstruct.creadev.org",
+  "repo": "dhaupin/backstruct",
+  "npm": null,
+  "aliases": [],
+  "home": null,
+  "blurb": "The rewind schema: one registry for aliases, renames, shims and migrations, each with a proof that still runs and a date it dies.",
+  "icon": "backstruct",
+  "order": 30,
+  "status": "In Development",
+  "section": "open-source",
+  "needs": [],
+  "grants": []
+}
